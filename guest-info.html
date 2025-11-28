@@ -1,152 +1,167 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="ja">
-
+<html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>お客様情報入力</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
-    rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&amp;display=swap"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-    rel="stylesheet" />
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "primary": "#c3b091", // Accent: Warm Beige/Gold
-            "background-light": "#f8f8f6",
-            "background-dark": "#101522", // Background: Dark Charcoal
-            "surface-dark": "#192033",
-            "text-dark-primary": "#e0e0e0",
-            "text-dark-secondary": "#92a0c9",
-            "border-dark": "#323f67"
-          },
-          fontFamily: {
-            "display": ['Manrope', '"Noto Sans JP"', 'sans-serif']
-          },
-          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
-        },
-      },
-    }
-  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>お客様情報 | Sushi Kisaragi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    .material-symbols-outlined {
-      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
-    }
-
-    .form-checkbox:checked {
-      background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDSAysaDPKohtTB8EMsiW661arv6O5HhGJLZBkN2ohij4lpgBbFbvcvf7KJMm47bOHRPst0WVITVPro9NRCDqlKJUvbLqS6QW0rlskB9lleTewI4HBVUIXa32uCo7MafhZSA5pqYycAOUW0kQGKChrY63pFMLn-Q0yW2xHB69y9TBbjbK7_RMAhXlafD-BnBHTiht6QGSYP4IoH-K0rhurkE9AmtNNqp9JgKDZF2WpLsGcTqlytbNedDWkzw7CzEf2CnCaGWVPTMQ_T)
-    }
-  </style>
-  <style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
+    :root { --bg: #0b0f19; --panel: #0f172a; --accent: #b58900; --accent-2: #f5d67b; --text: #e6e9f0; --muted: #9aa3b5; --border: #1f2937; --max: 1080px; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Noto Sans JP', system-ui, sans-serif; background: radial-gradient(circle at 20% 20%, rgba(181,137,0,0.08), transparent 25%), radial-gradient(circle at 80% 10%, rgba(245,214,123,0.06), transparent 22%), var(--bg); color: var(--text); line-height:1.7; letter-spacing:0.01em; }
+    a { color: inherit; text-decoration: none; }
+    header { position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:rgba(11,15,25,0.82); border-bottom:1px solid var(--border); }
+    nav { max-width: var(--max); margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { font-weight:700; letter-spacing:0.08em; }
+    .nav-links { display:flex; gap:12px; font-size:0.95rem; color:var(--muted); flex-wrap:wrap; }
+    .btn { padding:10px 16px; border-radius:999px; border:1px solid var(--accent); color:var(--accent-2); font-weight:600; transition:all .2s ease; background:linear-gradient(135deg, rgba(181,137,0,0.12), rgba(245,214,123,0.05)); }
+    .btn:hover { transform:translateY(-1px); box-shadow:0 10px 30px rgba(0,0,0,0.25); }
+    main { max-width: var(--max); margin:0 auto; padding:24px 20px 72px; }
+    section { margin-top:32px; padding:28px; border:1px solid var(--border); border-radius:18px; background: var(--panel); box-shadow:0 30px 80px rgba(0,0,0,0.28); }
+    h1 { margin:0 0 12px; font-size:2rem; }
+    h2 { margin:0 0 10px; font-size:1.35rem; }
+    p { margin:0 0 10px; color:var(--muted); }
+    .pill { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(245,214,123,0.12); color:var(--accent-2); font-weight:600; font-size:0.9rem; letter-spacing:0.05em; }
+    .two-col { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+    label { font-weight:600; color:var(--text); }
+    input, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#0d1423; color:var(--text); }
+    input:focus, textarea:focus { outline:1px solid var(--accent); box-shadow:0 0 0 3px rgba(181,137,0,0.25); }
+    .summary { padding:14px; border:1px solid var(--border); border-radius:12px; background:linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); color:var(--muted); }
+    .error { color:#f98c8c; font-weight:600; }
+    footer { margin:48px auto 12px; max-width:var(--max); padding:0 20px; color:var(--muted); font-size:0.9rem; }
+    select#lang-switch { padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#0d1423; color:var(--text); }
   </style>
 </head>
-
-<body class="bg-background-light dark:bg-background-dark font-display">
-  <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
-    <!-- Top App Bar -->
-    <header
-      class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 p-4 pb-2 justify-between backdrop-blur-sm">
-      <button class="text-slate-800 dark:text-white flex size-12 shrink-0 items-center justify-center -ml-3">
-        <span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
-      </button>
-      <h1 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">
-        お客様情報入力</h1>
-      <div class="size-12 shrink-0"></div> <!-- Spacer -->
-    </header>
-    <main class="flex-1 px-4 py-6">
-      <!-- Basic Information Section -->
-      <section class="mb-8">
-        <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">基本情報
-        </h2>
-        <div class="flex flex-col gap-y-4 pt-4">
-          <label class="flex flex-col w-full">
-            <p class="text-slate-800 dark:text-text-dark-primary text-base font-medium leading-normal pb-2">氏名</p>
-            <input
-              class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-border-dark bg-white dark:bg-surface-dark focus:border-primary h-14 placeholder:text-slate-400 dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal"
-              placeholder="山田 太郎" value="" />
-          </label>
-          <label class="flex flex-col w-full">
-            <p class="text-slate-800 dark:text-text-dark-primary text-base font-medium leading-normal pb-2">電話番号</p>
-            <input
-              class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-border-dark bg-white dark:bg-surface-dark focus:border-primary h-14 placeholder:text-slate-400 dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal"
-              placeholder="09012345678" type="tel" value="" />
-          </label>
-          <label class="flex flex-col w-full">
-            <p class="text-slate-800 dark:text-text-dark-primary text-base font-medium leading-normal pb-2">メールアドレス</p>
-            <input
-              class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-border-dark bg-white dark:bg-surface-dark focus:border-primary h-14 placeholder:text-slate-400 dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal"
-              placeholder="example@sushi.com" type="email" value="" />
-          </label>
-        </div>
-      </section>
-      <!-- Allergy Information Section -->
-      <section>
-        <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">アレルギー情報
-        </h2>
-        <p class="text-slate-600 dark:text-text-dark-secondary text-sm leading-relaxed pt-2">
-          アレルギーをお持ちの場合は、以下から選択またはご記入ください。</p>
-        <div class="grid grid-cols-2 gap-x-4 gap-y-3 mt-6">
-          <label
-            class="flex items-center space-x-3 p-3 rounded-lg bg-white dark:bg-surface-dark border border-slate-300 dark:border-border-dark has-[:checked]:border-primary has-[:checked]:bg-primary/10">
-            <input
-              class="form-checkbox h-5 w-5 rounded text-primary bg-slate-200 dark:bg-slate-700 border-slate-300 dark:border-slate-600 focus:ring-primary focus:ring-offset-0 focus:ring-2"
-              type="checkbox" />
-            <span class="text-slate-800 dark:text-text-dark-primary font-medium">えび</span>
-          </label>
-          <label
-            class="flex items-center space-x-3 p-3 rounded-lg bg-white dark:bg-surface-dark border border-slate-300 dark:border-border-dark has-[:checked]:border-primary has-[:checked]:bg-primary/10">
-            <input
-              class="form-checkbox h-5 w-5 rounded text-primary bg-slate-200 dark:bg-slate-700 border-slate-300 dark:border-slate-600 focus:ring-primary focus:ring-offset-0 focus:ring-2"
-              type="checkbox" />
-            <span class="text-slate-800 dark:text-text-dark-primary font-medium">かに</span>
-          </label>
-          <label
-            class="flex items-center space-x-3 p-3 rounded-lg bg-white dark:bg-surface-dark border border-slate-300 dark:border-border-dark has-[:checked]:border-primary has-[:checked]:bg-primary/10">
-            <input
-              class="form-checkbox h-5 w-5 rounded text-primary bg-slate-200 dark:bg-slate-700 border-slate-300 dark:border-slate-600 focus:ring-primary focus:ring-offset-0 focus:ring-2"
-              type="checkbox" />
-            <span class="text-slate-800 dark:text-text-dark-primary font-medium">卵</span>
-          </label>
-          <label
-            class="flex items-center space-x-3 p-3 rounded-lg bg-white dark:bg-surface-dark border border-slate-300 dark:border-border-dark has-[:checked]:border-primary has-[:checked]:bg-primary/10">
-            <input
-              class="form-checkbox h-5 w-5 rounded text-primary bg-slate-200 dark:bg-slate-700 border-slate-300 dark:border-slate-600 focus:ring-primary focus:ring-offset-0 focus:ring-2"
-              type="checkbox" />
-            <span class="text-slate-800 dark:text-text-dark-primary font-medium">小麦</span>
-          </label>
-        </div>
-        <div class="mt-6">
-          <label class="flex flex-col w-full">
-            <p class="text-slate-800 dark:text-text-dark-primary text-base font-medium leading-normal pb-2">その他アレルギー</p>
-            <textarea
-              class="form-textarea flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-border-dark bg-white dark:bg-surface-dark focus:border-primary h-28 placeholder:text-slate-400 dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal"
-              placeholder="具体的なアレルギー内容をご記入ください"></textarea>
-          </label>
-        </div>
-      </section>
-    </main>
-    <!-- Footer with CTA and Privacy Policy -->
-    <footer class="sticky bottom-0 bg-background-light/80 dark:bg-background-dark/80 px-4 pt-4 pb-6 backdrop-blur-sm">
-      <div class="flex flex-col items-center gap-4">
-        <button
-          class="flex h-14 w-full items-center justify-center rounded-xl bg-primary px-6 text-base font-bold text-slate-900 dark:text-black shadow-md hover:opacity-90 transition-opacity">
-          入力内容を確認する
-        </button>
-        <a class="text-primary hover:underline text-sm font-medium" href="#">プライバシーポリシー</a>
+<body>
+  <header>
+    <nav>
+      <div class="brand" data-i18n="brand">Sushi Kisaragi</div>
+      <div class="nav-links">
+        <a href="home.html" data-i18n="nav-home">Home</a>
+        <a href="menu.html" data-i18n="nav-menu">Menu</a>
+        <a href="info.html" data-i18n="nav-info">Info</a>
+        <a href="reservation-calendar.html" data-i18n="nav-reserve">Reserve</a>
       </div>
-    </footer>
-  </div>
-</body>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <select id="lang-switch" aria-label="Language">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ko">한국어</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <a class="btn" href="reservation-calendar.html" data-i18n="nav-book">予約する</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <span class="pill" data-i18n="step">Step 2</span>
+      <h1 data-i18n="title">お客様情報</h1>
+      <p data-i18n="lead">アレルギーや苦手食材がある場合は必ずご記入ください。内容に応じて握りの構成を調整いたします。</p>
 
+      <div class="summary" id="summary" data-i18n="summary">日付・時間・人数がここに表示されます。</div>
+      <div class="error" id="error" style="display:none"></div>
+
+      <form id="guest-form">
+        <div class="two-col">
+          <div>
+            <label for="name" data-i18n="label-name">お名前</label>
+            <input id="name" name="name" placeholder="例）木更津 太郎" required />
+          </div>
+          <div>
+            <label for="kana" data-i18n="label-kana">フリガナ</label>
+            <input id="kana" name="kana" placeholder="キサラギ タロウ" />
+          </div>
+          <div>
+            <label for="phone" data-i18n="label-phone">電話番号</label>
+            <input id="phone" name="phone" type="tel" placeholder="090-1234-5678" required />
+          </div>
+          <div>
+            <label for="email" data-i18n="label-email">メール</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <label for="allergy" data-i18n="label-allergy">アレルギー / 苦手な食材</label>
+        <textarea id="allergy" name="allergy" rows="3" placeholder="甲殻類NG、青魚弱め など"></textarea>
+        <label for="note" data-i18n="label-note">ご要望</label>
+        <textarea id="note" name="note" rows="3" placeholder="誕生日プレート希望、静かな席希望 など"></textarea>
+        <button class="btn" type="submit" data-i18n="next">内容確認へ進む</button>
+      </form>
+    </section>
+  </main>
+  <footer data-i18n="footer">© 2025 Sushi Kisaragi. All rights reserved.</footer>
+
+  <script>
+    const translations = {
+      ja:{ brand:'Sushi Kisaragi', nav-home:'Home', nav-menu:'Menu', nav-info:'Info', nav-reserve:'Reserve', nav-book:'予約する',
+        step:'Step 2', title:'お客様情報', lead:'アレルギーや苦手食材がある場合は必ずご記入ください。内容に応じて握りの構成を調整いたします。',
+        summary:'日付・時間・人数がここに表示されます。',
+        label-name:'お名前', label-kana:'フリガナ', label-phone:'電話番号', label-email:'メール', label-allergy:'アレルギー / 苦手な食材', label-note:'ご要望', next:'内容確認へ進む',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      en:{ brand:'Sushi Kisaragi', nav-home:'Home', nav-menu:'Menu', nav-info:'Info', nav-reserve:'Reserve', nav-book:'Book',
+        step:'Step 2', title:'Guest Details', lead:'Please note any allergies or restrictions so we can adjust the course.',
+        summary:'Selected date, time, guests will appear here.',
+        label-name:'Name', label-kana:'Reading (optional)', label-phone:'Phone', label-email:'Email', label-allergy:'Allergies / dislikes', label-note:'Requests', next:'Review reservation',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      zh:{ brand:'如月寿司', nav-home:'主页', nav-menu:'菜单', nav-info:'信息', nav-reserve:'预约', nav-book:'预约',
+        step:'步骤 2', title:'客户信息', lead:'如有过敏或忌口请填写，我们会尽量调整。', summary:'已选日期、时间、人数会显示在此。',
+        label-name:'姓名', label-kana:'读音（可选）', label-phone:'电话', label-email:'邮箱', label-allergy:'过敏 / 忌口', label-note:'其他要求', next:'确认预约', footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      ko:{ brand:'스시 키사라기', nav-home:'홈', nav-menu:'메뉴', nav-info:'정보', nav-reserve:'예약', nav-book:'예약하기',
+        step:'Step 2', title:'고객 정보', lead:'알레르기나 기피 식재료가 있으면 적어주세요.', summary:'선택한 날짜·시간·인원이 여기에 표시됩니다.',
+        label-name:'이름', label-kana:'읽기(선택)', label-phone:'전화번호', label-email:'이메일', label-allergy:'알레르기 / 기피', label-note:'요청사항', next:'예약 내용 확인', footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      fr:{ brand:'Sushi Kisaragi', nav-home:'Accueil', nav-menu:'Menu', nav-info:'Infos', nav-reserve:'Réserver', nav-book:'Réserver',
+        step:'Étape 2', title:'Informations client', lead:'Merci d’indiquer allergies ou restrictions pour adapter le menu.', summary:'Date, heure et convives s’affichent ici.',
+        label-name:'Nom', label-kana:'Lecture (option)', label-phone:'Téléphone', label-email:'E-mail', label-allergy:'Allergies / restrictions', label-note:'Demandes', next:'Vérifier la réservation', footer:'© 2025 Sushi Kisaragi. Tous droits réservés.' },
+      de:{ brand:'Sushi Kisaragi', nav-home:'Start', nav-menu:'Menü', nav-info:'Info', nav-reserve:'Reservieren', nav-book:'Jetzt reservieren',
+        step:'Schritt 2', title:'Gastdaten', lead:'Bitte Allergien oder Unverträglichkeiten angeben, damit wir anpassen können.', summary:'Datum, Zeit, Personen werden hier angezeigt.',
+        label-name:'Name', label-kana:'Aussprache (optional)', label-phone:'Telefon', label-email:'E-Mail', label-allergy:'Allergien / Abneigungen', label-note:'Wünsche', next:'Reservierung prüfen', footer:'© 2025 Sushi Kisaragi. Alle Rechte vorbehalten.' }
+    };
+
+    const selector = document.getElementById('lang-switch');
+    function applyLang(lang){
+      const dict = translations[lang] || translations.ja;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(dict[k]) el.innerHTML = dict[k]; });
+      selector.value = lang;
+    }
+    selector.addEventListener('change', e=>{ const lang=e.target.value; localStorage.setItem('lang', lang); applyLang(lang); });
+    applyLang(localStorage.getItem('lang')||'ja');
+
+    // Summary fill from query params
+    const params = new URLSearchParams(location.search);
+    const date = params.get('date') || '';
+    const time = params.get('time') || '';
+    const guests = params.get('guests') || '';
+    const seat = params.get('seat') || '';
+    const summary = document.getElementById('summary');
+    summary.innerHTML = `${date || '--'} / ${time || '--'} / ${guests || '--'}名 / ${seat || ''}`;
+
+    const form = document.getElementById('guest-form');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const errorEl = document.getElementById('error');
+      errorEl.style.display = 'none';
+      const data = {
+        date, time, guests, seat,
+        name: form.name.value.trim(),
+        kana: form.kana.value.trim(),
+        phone: form.phone.value.trim(),
+        email: form.email.value.trim(),
+        allergy: form.allergy.value.trim(),
+        note: form.note.value.trim()
+      };
+      if(!data.date || !data.time || !data.guests){
+        errorEl.textContent = '日付・時間・人数を選択してください。';
+        errorEl.style.display = 'block';
+        return;
+      }
+      sessionStorage.setItem('reservationDraft', JSON.stringify(data));
+      location.href = 'booking-review.html';
+    });
+  </script>
+</body>
 </html>

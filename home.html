@@ -1,208 +1,236 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="ja">
-
+<html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>トップページ</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800;900&amp;display=swap"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-    rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sushi Kisaragi | 江戸前鮨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-  </style>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "primary": "#1246e2",
-            "background-light": "#f6f6f8",
-            "background-dark": "#101522",
-          },
-          fontFamily: {
-            "display": ["Manrope", "sans-serif"]
-          },
-          borderRadius: {
-            "DEFAULT": "0.25rem",
-            "lg": "0.5rem",
-            "xl": "0.75rem",
-            "full": "9999px"
-          },
-        },
-      },
-    }
-  </script>
-  <style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
+    :root { --bg: #0b0f19; --panel: #0f172a; --accent: #b58900; --accent-2: #f5d67b; --text: #e6e9f0; --muted: #9aa3b5; --border: #1f2937; --max: 1080px; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Noto Sans JP', system-ui, sans-serif; background: radial-gradient(circle at 20% 20%, rgba(181,137,0,0.08), transparent 25%), radial-gradient(circle at 80% 10%, rgba(245,214,123,0.06), transparent 22%), var(--bg); color: var(--text); line-height:1.7; letter-spacing:0.01em; }
+    a { color: inherit; text-decoration: none; }
+    header { position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:rgba(11,15,25,0.82); border-bottom:1px solid var(--border); }
+    nav { max-width: var(--max); margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { font-weight:700; letter-spacing:0.08em; }
+    .nav-links { display:flex; gap:12px; font-size:0.95rem; color:var(--muted); flex-wrap:wrap; }
+    .btn { padding:10px 16px; border-radius:999px; border:1px solid var(--accent); color:var(--accent-2); font-weight:600; transition:all .2s ease; background:linear-gradient(135deg, rgba(181,137,0,0.12), rgba(245,214,123,0.05)); }
+    .btn:hover { transform:translateY(-1px); box-shadow:0 10px 30px rgba(0,0,0,0.25); }
+    main { max-width: var(--max); margin:0 auto; padding:24px 20px 72px; }
+    section { margin-top:32px; padding:28px; border:1px solid var(--border); border-radius:18px; background: var(--panel); box-shadow:0 30px 80px rgba(0,0,0,0.28); }
+    h1 { margin:0 0 12px; font-size:2rem; }
+    h2 { margin:0 0 10px; font-size:1.35rem; }
+    p { margin:0 0 10px; color:var(--muted); }
+    .hero { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); align-items:center; }
+    .hero-img { border-radius:18px; overflow:hidden; border:1px solid var(--border); }
+    .hero-img img { width:100%; display:block; filter:saturate(1.02); }
+    .pill { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(245,214,123,0.12); color:var(--accent-2); font-weight:600; font-size:0.9rem; letter-spacing:0.05em; }
+    .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+    .card { padding:18px; border-radius:14px; border:1px solid var(--border); background:linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); }
+    .badge-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .badge { background:rgba(245,214,123,0.14); color:var(--accent-2); padding:6px 10px; border-radius:10px; font-size:0.9rem; }
+    footer { margin:48px auto 12px; max-width:var(--max); padding:0 20px; color:var(--muted); font-size:0.9rem; }
+    select { padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#0d1423; color:var(--text); }
   </style>
 </head>
+<body>
+  <header>
+    <nav>
+      <div class="brand" data-i18n="brand">Sushi Kisaragi</div>
+      <div class="nav-links">
+        <a href="home.html" data-i18n="nav-home">Home</a>
+        <a href="menu.html" data-i18n="nav-menu">Menu</a>
+        <a href="info.html" data-i18n="nav-info">Info</a>
+        <a href="reservation-calendar.html" data-i18n="nav-reserve">Reserve</a>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <select id="lang-switch" aria-label="Language">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ko">한국어</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <a class="btn" href="reservation-calendar.html" data-i18n="nav-book">予約する</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="pill" data-i18n="hero-pill">江戸前 × 季節の握り</span>
+        <h1 data-i18n="hero-title">至高の一貫で、記憶に残る夜を</h1>
+        <p data-i18n="hero-lead">豊洲から届く旬の魚介と、熟成を効かせた赤酢のシャリ。カウンター8席の静かな空間で、職人が目の前で織りなすおまかせコースをお愉しみください。</p>
+        <div class="badge-row">
+          <span class="badge" data-i18n="badge-omakase">おまかせ 17,000円</span>
+          <span class="badge" data-i18n="badge-pairing">ペアリング 6杯 8,000円</span>
+          <span class="badge" data-i18n="badge-nonsmoke">全席禁煙</span>
+        </div>
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="reservation-calendar.html" data-i18n="btn-availability">空席を見る</a>
+          <a class="btn" style="border-color:var(--border); color:var(--muted);" href="menu.html" data-i18n="btn-menu">コース詳細</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=1200&q=80" alt="寿司盛り合わせ" />
+      </div>
+    </section>
 
-<body class="bg-background-light dark:bg-background-dark font-display">
-  <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
-    <!-- TopAppBar -->
-    <div
-      class="sticky top-0 z-10 flex items-center justify-between bg-background-light/80 p-4 pb-2 backdrop-blur-sm dark:bg-background-dark/80">
-      <div class="flex size-12 shrink-0 items-center justify-start text-zinc-900 dark:text-white">
-        <span class="material-symbols-outlined text-3xl">ramen_dining</span>
-      </div>
-      <h2 class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-zinc-900 dark:text-white">
-        寿司店ロゴ</h2>
-      <div class="flex w-12 items-center justify-end">
-        <p class="shrink-0 text-base font-bold leading-normal tracking-[0.015em] text-primary">予約</p>
-      </div>
-    </div>
-    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
-    <!-- HeroSection -->
-    <div class="@container">
-      <div class="@[480px]:p-4 p-4">
-        <div
-          class="flex min-h-[480px] flex-col items-center justify-center gap-6 rounded-lg bg-cover bg-center bg-no-repeat p-4 @[480px]:gap-8 @[480px]:rounded-xl"
-          data-alt="A beautifully plated assortment of nigiri sushi on a dark slate."
-          style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCJE3-4whslO2W2zmDve3wbHD9UChPO_FU6fqMFVIoFn_LJfv_212Mj5dMQ1RBOKJTvx2WUTtqtyiKnBdZRAakxG9O0ErTPl7pMBJrbbvpDua7VSPT3yvdV5E1tD4JyKO0JEh6kl1pd52dt1IPeSvDA8BL2Un9gN9MXxEEOkWE6S4GCmw8RwymcexHCNdLNfOCq3cQZ6qrTGu70aK_Bq6IQYqoMSaWF-Qge9sMe8WXXqq7cneh6WygnipXYmz_RWSAUEjidVyGs9tpC");'>
-          <div class="flex flex-col gap-2 text-center">
-            <h1
-              class="text-4xl font-black leading-tight tracking-[-0.033em] text-white @[480px]:text-5xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em]">
-              至高の江戸前を、一握りに込めて</h1>
-            <h2
-              class="text-sm font-normal leading-normal text-white @[480px]:text-base @[480px]:font-normal @[480px]:leading-normal">
-              最高級の食材と職人技が織りなす、忘れられない食体験を。</h2>
-          </div>
-          <button
-            class="flex h-10 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary px-4 text-sm font-bold leading-normal tracking-[0.015em] text-white @[480px]:h-12 @[480px]:px-5 @[480px]:text-base @[480px]:font-bold @[480px]:leading-normal @[480px]:tracking-[0.015em]">
-            <span class="truncate">予約する</span>
-          </button>
+    <section>
+      <h2 data-i18n="today-title">本日のおすすめ</h2>
+      <div class="grid">
+        <div class="card">
+          <strong data-i18n="today-1-title">白子ポン酢</strong>
+          <p data-i18n="today-1-body">北海道産真鱈の白子を低温で湯霜し、香り高い自家製ポン酢で。</p>
+        </div>
+        <div class="card">
+          <strong data-i18n="today-2-title">寒ブリ漬け</strong>
+          <p data-i18n="today-2-body">脂の乗った氷見ブリを漬けにし、柚子皮と合わせて軽やかに。</p>
+        </div>
+        <div class="card">
+          <strong data-i18n="today-3-title">車海老の炙り</strong>
+          <p data-i18n="today-3-body">活〆の車海老をさっと炙り、甘みを引き出した一貫。</p>
         </div>
       </div>
-    </div>
-    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
-    <!-- HeadlineText & BodyText -->
-    <h2
-      class="px-4 pb-3 pt-5 text-center text-[28px] font-bold leading-tight tracking-tight text-zinc-900 dark:text-white">
-      当店のこだわり</h2>
-    <p class="px-4 pb-3 pt-1 text-center text-base font-normal leading-normal text-zinc-600 dark:text-zinc-400">
-      旬の最高の食材を使い、一貫一貫に心を込めて握ります。伝統的な江戸前寿司の技法を守りつつ、現代的な感性を加えた究極の一品をご提供いたします。</p>
-    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
-    <!-- ImageGrid -->
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
-      <div class="flex flex-col gap-3">
-        <div class="aspect-square w-full rounded-lg bg-cover bg-center bg-no-repeat"
-          data-alt="Close-up of a chef's hands meticulously preparing sushi."
-          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDy5gH6YNPA8ZdeH8Fm0ee8ikBcezA3Y7lmKt8btYDXtWKhI_EHfHYTM9mV3kKbzXSMF9YhsmKwbcLo0y1SNcfSci20EjOW3apue-kKwgVSekrHU72XMN7Sq1N1gKXPanIaQRyMglYiAAJrE9As_pMpRM__zcCwGwywaFW0fdQ6vpTILXB1MJvz4ZiimmdegfejvOSiSMjNbAdx45026YQ3wEJ8RiMfhRmHSPzhmEB3RjGWHJapNXVDogkdgzJ13xt80vBVqhpHNtYT");'>
+    </section>
+
+    <section>
+      <h2 data-i18n="guide-title">ご案内</h2>
+      <div class="grid">
+        <div class="card">
+          <strong data-i18n="guide-hours-title">営業時間</strong>
+          <p data-i18n="guide-hours-body">17:00 - 23:00（最終入店 21:00）<br>日曜・月曜 定休</p>
+        </div>
+        <div class="card">
+          <strong data-i18n="guide-seats-title">席数</strong>
+          <p data-i18n="guide-seats-body">カウンター8席、個室1室（2〜4名）</p>
+        </div>
+        <div class="card">
+          <strong data-i18n="guide-allergy-title">アレルギー対応</strong>
+          <p data-i18n="guide-allergy-body">ご予約時にお知らせください。可能な範囲でメニューを調整いたします。</p>
         </div>
       </div>
-      <div class="flex flex-col gap-3">
-        <div class="aspect-square w-full rounded-lg bg-cover bg-center bg-no-repeat"
-          data-alt="Elegant and minimalist interior of the sushi restaurant."
-          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2vEeE1JZS6DbQx6uQKZ2Dx_H9UIba365hyIbxGzt5hMwr_cUApKmv-dJc4eMyAxQsTVTiJnYAdLEXJCKMxhLtEE30pUcQ5MUFzjTJQtotFuki3soHCfjvsuw1Cw59MVJsHZJUwbL16Upty9G1yyq6FXw1oo2X_fDUIZ4j_MzktEMUM70kbwwE3Q6e2WqXMolfVQA4iH4bId5OJR-qseH83WGOgISXSbx_fCnbL8FSNVaBJ5st16YZrTVMZmzgkvreXpiVUaN0Emk7");'>
-        </div>
-      </div>
-      <div class="flex flex-col gap-3">
-        <div class="aspect-square w-full rounded-lg bg-cover bg-center bg-no-repeat"
-          data-alt="Fresh, high-quality tuna slices ready for preparation."
-          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDy90x9nbw_lRk-NlDHRQudvSkJ9Y6fUxOVa74VNHLDwlZ8pXagmS9qsJrqoTt_L2jrsbl6V5D_1iBH3f1PELHG1dRxKpl_aw21NaYd0Too-HCchzVY8tSFB6TcLmyxf0ZienbfD2U1hivZEvZfjkPWDIIzOxEGzVNtXnDibwL3OaKPo_9A_DJN90rHAVN0mLbdWeFUoDeI9Dy8MAC0oLauHFq8Bawh7KCCmNqlilzgMGNHDyHhiCkBOxsMW_Z0b85BDhQrrvnJ98qp");'>
-        </div>
-      </div>
-      <div class="flex flex-col gap-3">
-        <div class="aspect-square w-full rounded-lg bg-cover bg-center bg-no-repeat"
-          data-alt="A delicate piece of uni (sea urchin) sushi on a ceramic plate."
-          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCact5dbX9UMb6Y7hgUGZhs00if6l4Ai2BAhp_P8QM8qpVergBVIy1dwRw_s-aoXojpUfZi_cXVxyZ-4CKRZGp8fhMS9I79fzWwjTCLuJhpK_QrSq4nW4GdQIIK2vRIeGHOI__Q364VH1KB71LbnZztgKOITzOVezVa4KtF4LWL_gZtAMIfXLwicn_GC71qIZc1W_42AeGc4Eg1FOb8sIDJNq8zfedquXKOhW16qSb2oMDtvjFBSqvHvtw8cgXs6WHcNVRDIzfvpL3k");'>
-        </div>
-      </div>
-    </div>
-    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
-    <!-- Course Menu Section -->
-    <h2
-      class="px-4 pb-3 pt-5 text-center text-[28px] font-bold leading-tight tracking-tight text-zinc-900 dark:text-white">
-      お品書き</h2>
-    <div class="flex flex-col gap-4 p-4">
-      <div class="flex flex-col gap-4 rounded-lg bg-zinc-100 p-4 dark:bg-zinc-900">
-        <div class="aspect-[2/1] w-full rounded-lg bg-cover bg-center"
-          data-alt="A premium omakase sushi set arranged artfully on a wooden board."
-          style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuArrCujP-TztkzxkmGIJ51DCqS5B5ehcsLVgcsvmf2_xFB-EYuxzQa-XRRC74csESXADqZboqYVdy4AmoTdWr44z0l7dd6srrVlw9s2Uck8OR87OeYQ2hB9BU1YVOQ2-iWed0tpwXbQeAj4Ah6BXgXghm4iRFn5fr9SHV6fQtSDqLAv1nEt_XqcmrmrTO2JuGEoKGRaFPFco4Ue81a7X11tZrwCfNz-2LDL7WKC_yxE1BAlkB8NSsNcU5q1PDzEpbFeFVm0VC3Qlao0');">
-        </div>
-        <div class="flex flex-col">
-          <h3 class="text-xl font-bold text-zinc-900 dark:text-white">おまかせコース「極」</h3>
-          <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">旬の最高の食材を厳選した、料理長渾身のコースです。握り15貫、逸品料理5品。</p>
-          <p class="mt-2 text-lg font-bold text-zinc-900 dark:text-white">25,000円</p>
-        </div>
-      </div>
-      <div class="flex flex-col gap-4 rounded-lg bg-zinc-100 p-4 dark:bg-zinc-900">
-        <div class="aspect-[2/1] w-full rounded-lg bg-cover bg-center"
-          data-alt="A beautiful selection of sashimi and side dishes."
-          style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBZoiL7v9T9Fh_zKKJ1u1Ex16VFpHHaN_GPTiLMF66gB9A-xOVYl5c-r-MBgPWoaYQoFJ1axF4yWTTGOIEjeXcG3Yl0o2Q4cK_92to6dMN_-5KDLJ1ahT6a-4Bc_YAB0m9i5Zi12Ab0sbbTV1sMMUrKb70IEFwLeJ88AVRzE59CoAyXE2dd_xxLqQobHiBbHaVqgioNpGLm5dg0ZN9AFWgR130zquLprgqodBGHQwa9GXOJgnTGeDvVFhOXwtK5mDWOrRo84Tz8Jrlu');">
-        </div>
-        <div class="flex flex-col">
-          <h3 class="text-xl font-bold text-zinc-900 dark:text-white">おまかせコース「雅」</h3>
-          <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">伝統の江戸前寿司を心ゆくまでお楽しみいただける標準コース。握り12貫、逸品料理3品。</p>
-          <p class="mt-2 text-lg font-bold text-zinc-900 dark:text-white">18,000円</p>
-        </div>
-      </div>
-    </div>
-    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
-    <!-- Allergy Information -->
-    <div class="p-4">
-      <div class="flex items-start gap-4 rounded-lg bg-primary/20 p-4">
-        <div class="flex-shrink-0 text-primary">
-          <span class="material-symbols-outlined">info</span>
-        </div>
-        <div class="flex flex-col">
-          <h3 class="font-bold text-zinc-900 dark:text-white">アレルギー情報について</h3>
-          <p class="mt-1 text-sm text-zinc-700 dark:text-zinc-300">
-            アレルギーをお持ちのお客様は、ご予約の際にアレルギー情報の入力欄にご記入ください。安全で快適な食体験をご提供するため、ご協力をお願いいたします。</p>
-        </div>
-      </div>
-    </div>
-    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
-    <!-- Access Information -->
-    <h2
-      class="px-4 pb-3 pt-5 text-center text-[28px] font-bold leading-tight tracking-tight text-zinc-900 dark:text-white">
-      店舗情報</h2>
-    <div class="p-4">
-      <div class="overflow-hidden rounded-lg">
-        <div class="h-48 w-full bg-cover bg-center"
-          data-alt="Map showing the location of the restaurant in Ginza, Tokyo." data-location="Tokyo"
-          style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB7sqIemogFpVypu4WP0q-v72I23IaJ6iyDWLkA_lKUAZCoOuCHUYyiWN3XYz8F6cbyFLGnQq3ZpNdDFCCsdxgQX0XftIfx-iZy4LQThc65wOSYXFcJYvfjsld-pxk_M6rG3KkEzKqjMp_tMq47YOq3IRLXKUTgPKIQf3FuNPP27-sEpip7wKqX4Ux0Yym3bPSlqTsYngzOZXg_QWB9eFW_RHxSa0fyaWRphW_thTnPPDTVT8KpVadBKDUgbDStJhQuzMENCd9k1vOK');">
-        </div>
-        <div class="bg-zinc-100 p-4 dark:bg-zinc-900">
-          <div class="flex items-center gap-3">
-            <span class="material-symbols-outlined text-zinc-600 dark:text-zinc-400">location_on</span>
-            <p class="text-zinc-800 dark:text-zinc-200">東京都中央区銀座X-X-X</p>
-          </div>
-          <div class="mt-3 flex items-center gap-3">
-            <span class="material-symbols-outlined text-zinc-600 dark:text-zinc-400">call</span>
-            <p class="text-zinc-800 dark:text-zinc-200">03-1234-5678</p>
-          </div>
-          <div class="mt-3 flex items-start gap-3">
-            <span class="material-symbols-outlined text-zinc-600 dark:text-zinc-400">schedule</span>
-            <div class="text-zinc-800 dark:text-zinc-200">
-              <p>【昼の部】12:00〜14:00</p>
-              <p>【夜の部】17:30〜22:00</p>
-              <p>定休日: 日曜日・祝日</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="h-20 bg-background-light dark:bg-background-dark"></div> <!-- Spacer for FAB -->
-    <!-- Floating Action Button -->
-    <div class="fixed bottom-0 left-0 right-0 z-10 p-4">
-      <button
-        class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-5 text-base font-bold leading-normal tracking-[0.015em] text-white shadow-lg">
-        <span class="material-symbols-outlined">edit_calendar</span>
-        <span class="truncate">オンラインで予約する</span>
-      </button>
-    </div>
-  </div>
+    </section>
+  </main>
+  <footer data-i18n="footer">© 2025 Sushi Kisaragi. All rights reserved.</footer>
+
+  <script>
+    const translations = {
+      ja: {
+        brand: 'Sushi Kisaragi', nav-home: 'Home', nav-menu: 'Menu', nav-info: 'Info', nav-reserve: 'Reserve', nav-book:'予約する',
+        hero-pill:'江戸前 × 季節の握り', hero-title:'至高の一貫で、記憶に残る夜を', hero-lead:'豊洲から届く旬の魚介と、熟成を効かせた赤酢のシャリ。カウンター8席の静かな空間で、職人が目の前で織りなすおまかせコースをお愉しみください。',
+        badge-omakase:'おまかせ 17,000円', badge-pairing:'ペアリング 6杯 8,000円', badge-nonsmoke:'全席禁煙',
+        btn-availability:'空席を見る', btn-menu:'コース詳細',
+        today-title:'本日のおすすめ',
+        today-1-title:'白子ポン酢', today-1-body:'北海道産真鱈の白子を低温で湯霜し、香り高い自家製ポン酢で。',
+        today-2-title:'寒ブリ漬け', today-2-body:'脂の乗った氷見ブリを漬けにし、柚子皮と合わせて軽やかに。',
+        today-3-title:'車海老の炙り', today-3-body:'活〆の車海老をさっと炙り、甘みを引き出した一貫。',
+        guide-title:'ご案内',
+        guide-hours-title:'営業時間', guide-hours-body:'17:00 - 23:00（最終入店 21:00）<br>日曜・月曜 定休',
+        guide-seats-title:'席数', guide-seats-body:'カウンター8席、個室1室（2〜4名）',
+        guide-allergy-title:'アレルギー対応', guide-allergy-body:'ご予約時にお知らせください。可能な範囲でメニューを調整いたします。',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.'
+      },
+      en: {
+        brand:'Sushi Kisaragi', nav-home:'Home', nav-menu:'Menu', nav-info:'Info', nav-reserve:'Reserve', nav-book:'Book',
+        hero-pill:'Edomae × Seasonal Nigiri', hero-title:'A memorable night with every piece', hero-lead:'Seasonal catch from Toyosu paired with aged red-vinegared rice. Enjoy an omakase course crafted before you at an 8-seat counter.',
+        badge-omakase:'Omakase ¥17,000', badge-pairing:'Pairing 6 glasses ¥8,000', badge-nonsmoke:'Non-smoking',
+        btn-availability:'Check availability', btn-menu:'View course',
+        today-title:'Today’s Highlights',
+        today-1-title:'Shirako Ponzu', today-1-body:'Cod milt lightly blanched and served with aromatic house ponzu.',
+        today-2-title:'Marinated Winter Yellowtail', today-2-body:'Rich Himi yellowtail marinated and brightened with yuzu zest.',
+        today-3-title:'Seared Kuruma Ebi', today-3-body:'Lightly seared live tiger prawn to draw out its sweetness.',
+        guide-title:'Information',
+        guide-hours-title:'Hours', guide-hours-body:'17:00 - 23:00 (last seating 21:00)<br>Closed Sun & Mon',
+        guide-seats-title:'Seating', guide-seats-body:'8 counter seats, 1 private room (2–4 guests)',
+        guide-allergy-title:'Allergies', guide-allergy-body:'Please inform us when booking; we will adjust when possible.',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.'
+      },
+      zh: {
+        brand:'如月寿司', nav-home:'主页', nav-menu:'菜单', nav-info:'店铺信息', nav-reserve:'预约', nav-book:'预约',
+        hero-pill:'江户前 × 当季握寿司', hero-title:'一贯一心，铭记今夜', hero-lead:'选用丰洲当季海味与熟成赤醋饭，在仅8席的吧台前享受职人现场制作的主厨精选。',
+        badge-omakase:'主厨精选 17,000日元', badge-pairing:'酒品搭配6杯 8,000日元', badge-nonsmoke:'全席禁烟',
+        btn-availability:'查看空位', btn-menu:'查看课程',
+        today-title:'今日推荐',
+        today-1-title:'鳕鱼白子柚子醋', today-1-body:'北海道鳕鱼白子轻焯，配香醇自制柚子醋。',
+        today-2-title:'寒鰤腌制', today-2-body:'富脂冰见鰤腌制后配柚子皮，清爽收尾。',
+        today-3-title:'炙烤车虾', today-3-body:'活杀车虾轻炙，突显甘甜。',
+        guide-title:'店内信息',
+        guide-hours-title:'营业时间', guide-hours-body:'17:00 - 23:00（最晚21:00入店）<br>周日与周一休息',
+        guide-seats-title:'席位', guide-seats-body:'吧台8席，包间1间（2–4人）',
+        guide-allergy-title:'过敏对应', guide-allergy-body:'预约时请告知，我们会尽量调整菜单。',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.'
+      },
+      ko: {
+        brand:'스시 키사라기', nav-home:'홈', nav-menu:'메뉴', nav-info:'정보', nav-reserve:'예약', nav-book:'예약하기',
+        hero-pill:'에도마에 × 제철 니기리', hero-title:'한 점마다 기억에 남는 밤', hero-lead:'도요스에서 들여온 제철 어패류와 숙성한 붉은 식초 샤리. 8석 카운터에서 셰프가 눈앞에서 선보이는 오마카세를 즐겨보세요.',
+        badge-omakase:'오마카세 ¥17,000', badge-pairing:'페어링 6잔 ¥8,000', badge-nonsmoke:'전석 금연',
+        btn-availability:'빈자리 확인', btn-menu:'코스 보기',
+        today-title:'오늘의 추천',
+        today-1-title:'시라코 폰즈', today-1-body:'홋카이도 대구 이리 블랜칭 후 향긋한 수제 폰즈와.',
+        today-2-title:'함부리 절임', today-2-body:'기름진 히미 방어를 절임해 유자 껍질로 산뜻하게.',
+        today-3-title:'차새우 아부리', today-3-body:'갓 잡은 차새우를 살짝 구워 단맛을 살렸습니다.',
+        guide-title:'안내',
+        guide-hours-title:'영업시간', guide-hours-body:'17:00 - 23:00 (라스트 인 21:00)<br>일·월 휴무',
+        guide-seats-title:'좌석', guide-seats-body:'카운터 8석, 개인실 1실 (2–4인)',
+        guide-allergy-title:'알레르기', guide-allergy-body:'예약 시 알려주시면 가능한 범위에서 조정합니다.',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.'
+      },
+      fr: {
+        brand:'Sushi Kisaragi', nav-home:'Accueil', nav-menu:'Menu', nav-info:'Infos', nav-reserve:'Réserver', nav-book:'Réserver',
+        hero-pill:'Edomae × Saison', hero-title:'Chaque pièce pour une soirée mémorable', hero-lead:'Poissons de saison de Toyosu et riz au vinaigre rouge affiné. Dégustez l’omakase préparé devant vous au comptoir de 8 places.',
+        badge-omakase:'Omakase 17 000 ¥', badge-pairing:'Accord 6 verres 8 000 ¥', badge-nonsmoke:'Non-fumeur',
+        btn-availability:'Voir les disponibilités', btn-menu:'Détail du cours',
+        today-title:'Suggestions du jour',
+        today-1-title:'Shirako au ponzu', today-1-body:'Laitance de cabillaud de Hokkaidō, légèrement pochée, ponzu maison.',
+        today-2-title:'Seriole d’hiver marinée', today-2-body:'Seriole de Himi marinée, relevée de zeste de yuzu.',
+        today-3-title:'Crevette kuruma grillée', today-3-body:'Crevette kuruma juste saisie pour en révéler la douceur.',
+        guide-title:'Informations',
+        guide-hours-title:'Horaires', guide-hours-body:'17h00 - 23h00 (dernière entrée 21h00)<br>Fermé dim. & lun.',
+        guide-seats-title:'Places', guide-seats-body:'8 comptoir, 1 salon privé (2–4 pers.)',
+        guide-allergy-title:'Allergies', guide-allergy-body:'Merci de préciser lors de la réservation ; nous adapterons si possible.',
+        footer:'© 2025 Sushi Kisaragi. Tous droits réservés.'
+      },
+      de: {
+        brand:'Sushi Kisaragi', nav-home:'Start', nav-menu:'Menü', nav-info:'Info', nav-reserve:'Reservieren', nav-book:'Jetzt reservieren',
+        hero-pill:'Edomae × Saison', hero-title:'Jeder Bissen, ein Abend zum Erinnern', hero-lead:'Saisonaler Fang aus Toyosu mit gereiftem Rotessig-Reis. Genießen Sie ein Omakase direkt vor Ihnen an der 8-Plätze-Theke.',
+        badge-omakase:'Omakase 17.000 ¥', badge-pairing:'Begleitung 6 Gläser 8.000 ¥', badge-nonsmoke:'Nichtraucher',
+        btn-availability:'Verfügbarkeit prüfen', btn-menu:'Kursdetails',
+        today-title:'Heutige Empfehlungen',
+        today-1-title:'Shirako mit Ponzu', today-1-body:'Dorschmilch aus Hokkaidō, sanft blanchiert mit hausgemachter Ponzu.',
+        today-2-title:'Marinierter Winter-Gelbschwanz', today-2-body:'Fetter Himi-Gelbschwanz mariniert, mit Yuzu-Schale aufgefrischt.',
+        today-3-title:'Abgeflammte Kuruma-Garnele', today-3-body:'Frische Kuruma-Garnele kurz abgeflammt, um ihre Süße zu betonen.',
+        guide-title:'Hinweise',
+        guide-hours-title:'Öffnungszeiten', guide-hours-body:'17:00 - 23:00 (letzter Einlass 21:00)<br>So & Mo geschlossen',
+        guide-seats-title:'Sitzplätze', guide-seats-body:'8 Thekenplätze, 1 Privatzimmer (2–4 Pers.)',
+        guide-allergy-title:'Allergien', guide-allergy-body:'Bitte bei der Reservierung angeben; wir passen das Menü nach Möglichkeit an.',
+        footer:'© 2025 Sushi Kisaragi. Alle Rechte vorbehalten.'
+      }
+    };
+
+    (function initI18n(){
+      const selector = document.getElementById('lang-switch');
+      const stored = localStorage.getItem('lang') || 'ja';
+      function apply(lang){
+        const dict = translations[lang] || translations.ja;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el=>{
+          const key = el.dataset.i18n;
+          const val = dict[key];
+          if(val) el.innerHTML = val;
+        });
+        if(selector) selector.value = lang;
+      }
+      selector?.addEventListener('change', e=>{
+        const lang = e.target.value;
+        localStorage.setItem('lang', lang);
+        apply(lang);
+      });
+      apply(stored);
+    })();
+  </script>
 </body>
-
 </html>

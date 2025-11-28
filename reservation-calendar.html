@@ -1,329 +1,165 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="ja">
-
+<html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>予約カレンダー</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-    rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>予約 | Sushi Kisaragi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    .material-symbols-outlined {
-      font-variation-settings:
-        'FILL' 0,
-        'wght' 400,
-        'GRAD' 0,
-        'opsz' 24
-    }
-  </style>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "primary": "#2E4057",
-            "background-light": "#F9F9F9",
-            "background-dark": "#101522",
-            "accent-gold": "#B38B59"
-          },
-          fontFamily: {
-            "display": ["Manrope", "sans-serif"]
-          },
-          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
-        },
-      },
-    }
-  </script>
-  <style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
+    :root { --bg: #0b0f19; --panel: #0f172a; --accent: #b58900; --accent-2: #f5d67b; --text: #e6e9f0; --muted: #9aa3b5; --border: #1f2937; --max: 1080px; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Noto Sans JP', system-ui, sans-serif; background: radial-gradient(circle at 20% 20%, rgba(181,137,0,0.08), transparent 25%), radial-gradient(circle at 80% 10%, rgba(245,214,123,0.06), transparent 22%), var(--bg); color: var(--text); line-height:1.7; letter-spacing:0.01em; }
+    a { color: inherit; text-decoration: none; }
+    header { position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:rgba(11,15,25,0.82); border-bottom:1px solid var(--border); }
+    nav { max-width: var(--max); margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { font-weight:700; letter-spacing:0.08em; }
+    .nav-links { display:flex; gap:12px; font-size:0.95rem; color:var(--muted); flex-wrap:wrap; }
+    .btn { padding:10px 16px; border-radius:999px; border:1px solid var(--accent); color:var(--accent-2); font-weight:600; transition:all .2s ease; background:linear-gradient(135deg, rgba(181,137,0,0.12), rgba(245,214,123,0.05)); }
+    .btn:hover { transform:translateY(-1px); box-shadow:0 10px 30px rgba(0,0,0,0.25); }
+    main { max-width: var(--max); margin:0 auto; padding:24px 20px 72px; }
+    section { margin-top:32px; padding:28px; border:1px solid var(--border); border-radius:18px; background: var(--panel); box-shadow:0 30px 80px rgba(0,0,0,0.28); }
+    h1 { margin:0 0 12px; font-size:2rem; }
+    h2 { margin:0 0 10px; font-size:1.35rem; }
+    p { margin:0 0 10px; color:var(--muted); }
+    .hero { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); align-items:center; }
+    .hero-img { border-radius:18px; overflow:hidden; border:1px solid var(--border); }
+    .hero-img img { width:100%; display:block; filter:saturate(1.02); }
+    .pill { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(245,214,123,0.12); color:var(--accent-2); font-weight:600; font-size:0.9rem; letter-spacing:0.05em; }
+    .two-col { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+    label { font-weight:600; color:var(--text); }
+    input, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#0d1423; color:var(--text); }
+    input:focus, select:focus { outline:1px solid var(--accent); box-shadow:0 0 0 3px rgba(181,137,0,0.25); }
+    footer { margin:48px auto 12px; max-width:var(--max); padding:0 20px; color:var(--muted); font-size:0.9rem; }
+    select#lang-switch { padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#0d1423; color:var(--text); }
   </style>
 </head>
+<body>
+  <header>
+    <nav>
+      <div class="brand" data-i18n="brand">Sushi Kisaragi</div>
+      <div class="nav-links">
+        <a href="home.html" data-i18n="nav-home">Home</a>
+        <a href="menu.html" data-i18n="nav-menu">Menu</a>
+        <a href="info.html" data-i18n="nav-info">Info</a>
+        <a href="reservation-calendar.html" data-i18n="nav-reserve">Reserve</a>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <select id="lang-switch" aria-label="Language">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ko">한국어</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <a class="btn" href="reservation-calendar.html" data-i18n="nav-book">予約する</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="pill" data-i18n="hero-pill">Reservation</span>
+        <h1 data-i18n="hero-title">ご予約</h1>
+        <p data-i18n="hero-lead">カウンター8席と個室1室のみのため、事前のご予約をおすすめしております。日付と人数を選択して空席をご確認ください。</p>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1200&q=80" alt="予約イメージ" />
+      </div>
+    </section>
 
-<body class="bg-background-light dark:bg-background-dark font-display">
-  <div class="relative flex h-auto min-h-screen w-full flex-col">
-    <!-- Top App Bar -->
-    <div
-      class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
-      <div class="flex size-12 shrink-0 items-center justify-start text-zinc-900 dark:text-white">
-        <span class="material-symbols-outlined text-2xl">arrow_back</span>
-      </div>
-      <h1 class="text-zinc-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">
-        ご予約</h1>
-      <div class="flex size-12 shrink-0 items-center"></div>
-    </div>
-    <main class="flex flex-col gap-6 p-4 pt-2">
-      <!-- Calendar Picker -->
-      <div class="flex min-w-72 flex-1 flex-col gap-1.5 bg-zinc-100 dark:bg-zinc-800/30 p-4 rounded-xl">
-        <div class="flex items-center p-1 justify-between">
-          <button class="text-zinc-900 dark:text-white">
-            <span class="material-symbols-outlined flex size-10 items-center justify-center text-lg">chevron_left</span>
-          </button>
-          <p class="text-zinc-900 dark:text-white text-base font-bold leading-tight flex-1 text-center">2023年 10月</p>
-          <button class="text-zinc-900 dark:text-white">
-            <span
-              class="material-symbols-outlined flex size-10 items-center justify-center text-lg">chevron_right</span>
-          </button>
-        </div>
-        <div class="grid grid-cols-7 gap-y-1">
-          <p
-            class="text-zinc-500 dark:text-zinc-400 text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
-            日</p>
-          <p
-            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
-            月</p>
-          <p
-            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
-            火</p>
-          <p
-            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
-            水</p>
-          <p
-            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
-            木</p>
-          <p
-            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
-            金</p>
-          <p
-            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
-            土</p>
-          <!-- Empty cells for calendar start -->
-          <div class="h-12 w-full"></div>
-          <div class="h-12 w-full"></div>
-          <div class="h-12 w-full"></div>
-          <!-- Calendar days -->
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center"
-            disabled="">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">1<span
-                class="text-xs text-zinc-400 dark:text-zinc-500">休</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">2<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">3<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
-            disabled="">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">4<span
-                class="text-xs">×</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">5<span
-                class="text-xs text-amber-500">△</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">6<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">7<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
-            disabled="">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">8<span
-                class="text-xs">休</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">9<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">10<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">11<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">12<span
-                class="text-xs text-amber-500">△</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">13<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">14<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
-            disabled="">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">15<span
-                class="text-xs">休</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
-            disabled="">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">16<span
-                class="text-xs">×</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">17<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">18<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">19<span
-                class="text-xs text-amber-500">△</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">20<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">21<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
-            disabled="">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">22<span
-                class="text-xs">休</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">23<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">24<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">25<span
-                class="text-xs text-amber-500">△</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">26<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">27<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full bg-primary">28<span
-                class="text-xs text-white">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
-            disabled="">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">29<span
-                class="text-xs">休</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">30<span
-                class="text-xs text-accent-gold">○</span></div>
-          </button>
-          <button
-            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
-            <div class="flex size-full flex-col items-center justify-center rounded-full">31<span
-                class="text-xs text-amber-500">△</span></div>
-          </button>
-        </div>
-      </div>
-      <!-- Legend -->
-      <div class="flex items-center justify-center gap-4 text-xs text-zinc-500 dark:text-zinc-400">
-        <span><span class="text-accent-gold">○</span>: 空席あり</span>
-        <span><span class="text-amber-500">△</span>: 残りわずか</span>
-        <span>×: 満席</span>
-        <span>休: 定休日</span>
-      </div>
-      <!-- Selection Section -->
-      <div class="flex flex-col gap-4">
-        <h2 class="text-base font-bold text-zinc-900 dark:text-white">10月28日 (土)</h2>
-        <!-- Time Slot Chips -->
-        <div class="flex gap-3 flex-wrap">
-          <button
-            class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 px-4">
-            <p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">17:00</p>
-          </button>
-          <button
-            class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 px-4">
-            <p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">17:30</p>
-          </button>
-          <button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary px-4">
-            <p class="text-white text-sm font-medium leading-normal">19:00</p>
-          </button>
-          <button
-            class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 px-4">
-            <p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">19:30</p>
-          </button>
-          <button
-            class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 px-4">
-            <p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">20:00</p>
-          </button>
-        </div>
-        <!-- Guest Number Input -->
-        <div class="flex items-center gap-4 bg-transparent min-h-14 justify-between pt-2">
-          <div class="flex items-center gap-4">
-            <div class="text-zinc-900 dark:text-white flex items-center justify-center rounded-lg shrink-0 size-10">
-              <span class="material-symbols-outlined text-2xl">group</span>
-            </div>
-            <p class="text-zinc-900 dark:text-white text-base font-normal leading-normal flex-1 truncate">人数</p>
+    <section>
+      <h2 data-i18n="form-title">日付と人数を選択</h2>
+      <form action="guest-info.html" method="get">
+        <div class="two-col">
+          <div>
+            <label for="date" data-i18n="label-date">日付</label>
+            <input type="date" id="date" name="date" required />
           </div>
-          <div class="shrink-0">
-            <div class="flex items-center gap-3 text-zinc-900 dark:text-white">
-              <button
-                class="text-lg font-medium leading-normal flex h-8 w-8 items-center justify-center rounded-full bg-zinc-200 dark:bg-zinc-800 cursor-pointer">-</button>
-              <span class="text-base font-medium leading-normal w-4 p-0 text-center">2</span>
-              <button
-                class="text-lg font-medium leading-normal flex h-8 w-8 items-center justify-center rounded-full bg-zinc-200 dark:bg-zinc-800 cursor-pointer">+</button>
-            </div>
+          <div>
+            <label for="time" data-i18n="label-time">時間</label>
+            <select id="time" name="time" required>
+              <option value="">--</option>
+              <option>17:00</option>
+              <option>17:30</option>
+              <option>19:30</option>
+              <option>20:00</option>
+            </select>
+          </div>
+          <div>
+            <label for="guests" data-i18n="label-guests">人数</label>
+            <select id="guests" name="guests" required>
+              <option value="">--</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+            </select>
+          </div>
+          <div>
+            <label for="seat" data-i18n="label-seat">席種</label>
+            <select id="seat" name="seat">
+              <option data-i18n="seat-counter">カウンター</option>
+              <option data-i18n="seat-private">個室（2〜4名）</option>
+            </select>
           </div>
         </div>
-      </div>
-    </main>
-    <!-- Footer with Action Button -->
-    <div
-      class="sticky bottom-0 mt-auto p-4 bg-background-light dark:bg-background-dark border-t border-zinc-200 dark:border-zinc-800">
-      <button
-        class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 flex-1 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em]">
-        <span class="truncate">お客様情報の入力へ</span>
-      </button>
-    </div>
-  </div>
+        <p data-i18n="note">※21:00以降の入店はお電話でご相談ください。</p>
+        <button class="btn" type="submit" data-i18n="next">お客様情報へ進む</button>
+      </form>
+    </section>
+  </main>
+  <footer data-i18n="footer">© 2025 Sushi Kisaragi. All rights reserved.</footer>
+
+  <script>
+    const translations = {
+      ja:{ brand:'Sushi Kisaragi', nav-home:'Home', nav-menu:'Menu', nav-info:'Info', nav-reserve:'Reserve', nav-book:'予約する',
+        hero-pill:'Reservation', hero-title:'ご予約', hero-lead:'カウンター8席と個室1室のみのため、事前のご予約をおすすめしております。日付と人数を選択して空席をご確認ください。',
+        form-title:'日付と人数を選択', label-date:'日付', label-time:'時間', label-guests:'人数', label-seat:'席種', seat-counter:'カウンター', seat-private:'個室（2〜4名）',
+        note:'※21:00以降の入店はお電話でご相談ください。', next:'お客様情報へ進む',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      en:{ brand:'Sushi Kisaragi', nav-home:'Home', nav-menu:'Menu', nav-info:'Info', nav-reserve:'Reserve', nav-book:'Book',
+        hero-pill:'Reservation', hero-title:'Reserve a Table', hero-lead:'With only 8 counter seats and one private room, advance booking is recommended. Select date and party size to check availability.',
+        form-title:'Select date and party', label-date:'Date', label-time:'Time', label-guests:'Guests', label-seat:'Seating', seat-counter:'Counter', seat-private:'Private room (2–4)',
+        note:'For arrivals after 21:00, please call us.', next:'Proceed to guest details',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      zh:{ brand:'如月寿司', nav-home:'主页', nav-menu:'菜单', nav-info:'信息', nav-reserve:'预约', nav-book:'预约',
+        hero-pill:'预约', hero-title:'预约座位', hero-lead:'仅有8席吧台与1间包房，建议提前预约。请选择日期与人数以确认空位。',
+        form-title:'选择日期与人数', label-date:'日期', label-time:'时间', label-guests:'人数', label-seat:'座位类型', seat-counter:'吧台', seat-private:'包间（2–4人）',
+        note:'21:00之后到店请电话咨询。', next:'前往填写信息',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      ko:{ brand:'스시 키사라기', nav-home:'홈', nav-menu:'메뉴', nav-info:'정보', nav-reserve:'예약', nav-book:'예약하기',
+        hero-pill:'예약', hero-title:'예약하기', hero-lead:'카운터 8석과 개인실 1실만 운영하므로 사전 예약을 권장합니다. 날짜와 인원을 선택해 주세요.',
+        form-title:'날짜와 인원 선택', label-date:'날짜', label-time:'시간', label-guests:'인원', label-seat:'좌석 종류', seat-counter:'카운터', seat-private:'개인실 (2–4인)',
+        note:'21:00 이후 입장은 전화로 문의해 주세요.', next:'고객 정보로 이동',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      fr:{ brand:'Sushi Kisaragi', nav-home:'Accueil', nav-menu:'Menu', nav-info:'Infos', nav-reserve:'Réserver', nav-book:'Réserver',
+        hero-pill:'Réservation', hero-title:'Réserver', hero-lead:'Avec seulement 8 places au comptoir et un salon privé, la réservation est recommandée. Choisissez la date et le nombre de convives.',
+        form-title:'Choisir date et convives', label-date:'Date', label-time:'Heure', label-guests:'Convives', label-seat:'Type de siège', seat-counter:'Comptoir', seat-private:'Salon privé (2–4)',
+        note:'Après 21h, merci de nous appeler.', next:'Aller aux informations clients',
+        footer:'© 2025 Sushi Kisaragi. Tous droits réservés.' },
+      de:{ brand:'Sushi Kisaragi', nav-home:'Start', nav-menu:'Menü', nav-info:'Info', nav-reserve:'Reservieren', nav-book:'Jetzt reservieren',
+        hero-pill:'Reservierung', hero-title:'Tisch reservieren', hero-lead:'Mit nur 8 Thekenplätzen und einem Privatraum empfehlen wir eine Vorabreservierung. Wählen Sie Datum und Personenzahl.',
+        form-title:'Datum und Personen wählen', label-date:'Datum', label-time:'Zeit', label-guests:'Personen', label-seat:'Platzart', seat-counter:'Theke', seat-private:'Privatraum (2–4)',
+        note:'Für Ankünfte nach 21:00 bitte anrufen.', next:'Weiter zu Gastdaten',
+        footer:'© 2025 Sushi Kisaragi. Alle Rechte vorbehalten.' }
+    };
+
+    (function initI18n(){
+      const selector = document.getElementById('lang-switch');
+      const stored = localStorage.getItem('lang') || 'ja';
+      function apply(lang){
+        const dict = translations[lang] || translations.ja;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el=>{ const key = el.dataset.i18n; const val = dict[key]; if(val) el.innerHTML = val; });
+        if(selector) selector.value = lang;
+      }
+      selector?.addEventListener('change', e=>{ const lang = e.target.value; localStorage.setItem('lang', lang); apply(lang); });
+      apply(stored);
+    })();
+  </script>
 </body>
-
 </html>

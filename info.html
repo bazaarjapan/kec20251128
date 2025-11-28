@@ -1,219 +1,167 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="ja">
-
+<html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>店舗情報</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Noto+Sans+JP:wght@100..900&amp;display=swap"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-    rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>店舗情報 | Sushi Kisaragi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    .material-symbols-outlined {
-      font-variation-settings:
-        'FILL' 0,
-        'wght' 400,
-        'GRAD' 0,
-        'opsz' 24
-    }
-  </style>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "primary": "#b29a68",
-            "background-light": "#f8f8f8",
-            "background-dark": "#101522",
-            "text-light": "#36454f",
-            "text-dark": "#ffffff",
-            "subtext-light": "#6b7280",
-            "subtext-dark": "#9ca3af",
-            "icon-bg-light": "#e5e7eb",
-            "icon-bg-dark": "#232c48",
-          },
-          fontFamily: {
-            "display": ["Manrope", "Noto Sans JP", "sans-serif"]
-          },
-          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
-        },
-      },
-    }
-  </script>
-  <style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
+    :root { --bg: #0b0f19; --panel: #0f172a; --accent: #b58900; --accent-2: #f5d67b; --text: #e6e9f0; --muted: #9aa3b5; --border: #1f2937; --max: 1080px; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Noto Sans JP', system-ui, sans-serif; background: radial-gradient(circle at 20% 20%, rgba(181,137,0,0.08), transparent 25%), radial-gradient(circle at 80% 10%, rgba(245,214,123,0.06), transparent 22%), var(--bg); color: var(--text); line-height:1.7; letter-spacing:0.01em; }
+    a { color: inherit; text-decoration: none; }
+    header { position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:rgba(11,15,25,0.82); border-bottom:1px solid var(--border); }
+    nav { max-width: var(--max); margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { font-weight:700; letter-spacing:0.08em; }
+    .nav-links { display:flex; gap:12px; font-size:0.95rem; color:var(--muted); flex-wrap:wrap; }
+    .btn { padding:10px 16px; border-radius:999px; border:1px solid var(--accent); color:var(--accent-2); font-weight:600; transition:all .2s ease; background:linear-gradient(135deg, rgba(181,137,0,0.12), rgba(245,214,123,0.05)); }
+    .btn:hover { transform:translateY(-1px); box-shadow:0 10px 30px rgba(0,0,0,0.25); }
+    main { max-width: var(--max); margin:0 auto; padding:24px 20px 72px; }
+    section { margin-top:32px; padding:28px; border:1px solid var(--border); border-radius:18px; background: var(--panel); box-shadow:0 30px 80px rgba(0,0,0,0.28); }
+    h1 { margin:0 0 12px; font-size:2rem; }
+    h2 { margin:0 0 10px; font-size:1.35rem; }
+    p { margin:0 0 10px; color:var(--muted); }
+    .hero { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); align-items:center; }
+    .hero-img { border-radius:18px; overflow:hidden; border:1px solid var(--border); }
+    .hero-img img { width:100%; display:block; filter:saturate(1.02); }
+    .pill { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(245,214,123,0.12); color:var(--accent-2); font-weight:600; font-size:0.9rem; letter-spacing:0.05em; }
+    .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+    .card { padding:18px; border-radius:14px; border:1px solid var(--border); background:linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); }
+    table { width:100%; border-collapse: collapse; color:var(--muted); }
+    th, td { padding:10px 8px; border-bottom:1px solid var(--border); text-align:left; }
+    footer { margin:48px auto 12px; max-width:var(--max); padding:0 20px; color:var(--muted); font-size:0.9rem; }
+    select { padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#0d1423; color:var(--text); }
   </style>
 </head>
-
-<body class="bg-background-light dark:bg-background-dark font-display">
-  <div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
-    <!-- Top App Bar -->
-    <div
-      class="sticky top-0 z-10 flex items-center justify-between bg-background-light/80 dark:bg-background-dark/80 p-4 pb-2 backdrop-blur-sm">
-      <div class="flex size-12 shrink-0 items-center text-text-light dark:text-text-dark">
-        <span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+<body>
+  <header>
+    <nav>
+      <div class="brand" data-i18n="brand">Sushi Kisaragi</div>
+      <div class="nav-links">
+        <a href="home.html" data-i18n="nav-home">Home</a>
+        <a href="menu.html" data-i18n="nav-menu">Menu</a>
+        <a href="info.html" data-i18n="nav-info">Info</a>
+        <a href="reservation-calendar.html" data-i18n="nav-reserve">Reserve</a>
       </div>
-      <h1
-        class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-text-light dark:text-text-dark">
-        店舗情報</h1>
-      <div class="size-12 shrink-0"></div> <!-- Spacer -->
-    </div>
-    <!-- Carousel -->
-    <div
-      class="flex overflow-y-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
-      <div class="flex items-stretch p-4 pt-2 gap-3">
-        <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-60">
-          <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex flex-col"
-            data-alt="A calm and sophisticated dining space with wooden accents and warm lighting."
-            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5jjEjfJoY0vCwx64UgH4io5T-8PVSE1VjObwXbggOZcClLugZolF8WWsPYFUbwDMR0PYjEJca3aOrgJFsg5oanysTwuqC7FJYN9vu6YdblCN3H_UkK6KYO9MAxwgR-RqKPPbuE2xbO-EaCZMqHzNdSaL2GW0bFtsO2MU1qa5KRtlbIrkI2JqZl415UHB-PnUEbVbk4AEktEYSFq8t-W-6G_PsCLXBH9WdKnX64Ab9Ent4FY5fRHakeUXkjmjtSxK7BB2L8SsG_iaj');">
-          </div>
-          <div>
-            <p class="text-base font-medium leading-normal text-text-light dark:text-text-dark">Interior</p>
-            <p class="text-sm font-normal leading-normal text-subtext-light dark:text-subtext-dark">A calm and
-              sophisticated dining space.</p>
-          </div>
-        </div>
-        <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-60">
-          <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex flex-col"
-            data-alt="A master sushi chef meticulously preparing a piece of nigiri sushi."
-            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_Uct2o9UmYvQGgqnHfixeRyQSeeuPcr4Dat3ffpUosla6g_rHSC8HtKNsQia2Z1T636wQq_kqf9rErR0ytbX7BmHtnWTnMAri5UGOlmWqjkt7GR_9sOaG3K1BrfWfgpLenQ7_hYJeGN1VXJKn8OCWapmRBhE9GxLD8BsaRrYSEttWSnilMF0gSpDgBAN3RTOY7g0A9YaSxHAT4xAFguiFYGR8i9UezLl1WVSNtjJBIosoWq-AxUh1T0oQGA1WZfoXhzhFhlUv9Vbq');">
-          </div>
-          <div>
-            <p class="text-base font-medium leading-normal text-text-light dark:text-text-dark">Craftsmanship</p>
-            <p class="text-sm font-normal leading-normal text-subtext-light dark:text-subtext-dark">The art of sushi by
-              our head chef.</p>
-          </div>
-        </div>
-        <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-60">
-          <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex flex-col"
-            data-alt="An elegant platter of assorted signature sushi dishes on a dark slate."
-            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA3GapGgDTtUhxlGZwE0FnJ3L8tgxgFO3qGElLTH_f3A_vpXKaKseDs0KwmtzINOORx0lsUBaMqC6jBgqvSkoX2meDp-BtK6nZASUgPwoQEnqm42x_a-lkJt1dnm_21c4MPtzUXdJ4ipSpbC85JMhngpExNR-N8NjUrkyoaUrP5azPrTwUVElGmeUzC-9ygD89zG2nSmVv4kq-pnzcp8GqJ0lOCXkLLlISmzeUrFPDZivlQ8IDjvJnPDf9bAbmHZ67clSo6rQH_Cjw2');">
-          </div>
-          <div>
-            <p class="text-base font-medium leading-normal text-text-light dark:text-text-dark">Signature Dishes</p>
-            <p class="text-sm font-normal leading-normal text-subtext-light dark:text-subtext-dark">Fresh, seasonal
-              ingredients at their best.</p>
-          </div>
-        </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <select id="lang-switch" aria-label="Language">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ko">한국어</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <a class="btn" href="reservation-calendar.html" data-i18n="nav-book">予約する</a>
       </div>
-    </div>
-    <!-- Basic Info Section -->
-    <h2
-      class="text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5 text-text-light dark:text-text-dark">
-      基本情報</h2>
-    <div class="flex flex-col">
-      <!-- Address ListItem -->
-      <div class="flex items-center gap-4 min-h-[72px] justify-between px-4 py-2">
-        <div class="flex items-center gap-4">
-          <div
-            class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-icon-bg-light dark:bg-icon-bg-dark text-text-light dark:text-text-dark">
-            <span class="material-symbols-outlined">location_on</span>
-          </div>
-          <div class="flex flex-col justify-center">
-            <p class="text-base font-medium leading-normal line-clamp-1 text-text-light dark:text-text-dark">
-              東京都中央区銀座1-2-3</p>
-            <p class="text-sm font-normal leading-normal line-clamp-2 text-subtext-light dark:text-subtext-dark">所在地</p>
-          </div>
-        </div>
-        <div class="shrink-0">
-          <div class="flex size-7 items-center justify-center text-subtext-light dark:text-subtext-dark">
-            <span class="material-symbols-outlined">arrow_forward_ios</span>
-          </div>
-        </div>
-      </div>
-      <!-- Opening Hours ListItem -->
-      <div class="flex items-center gap-4 min-h-[72px] justify-between px-4 py-2">
-        <div class="flex items-center gap-4">
-          <div
-            class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-icon-bg-light dark:bg-icon-bg-dark text-text-light dark:text-text-dark">
-            <span class="material-symbols-outlined">schedule</span>
-          </div>
-          <div class="flex flex-col justify-center">
-            <p class="text-base font-medium leading-normal line-clamp-1 text-text-light dark:text-text-dark">月-土: 18:00
-              - 23:00</p>
-            <p class="text-sm font-normal leading-normal line-clamp-2 text-subtext-light dark:text-subtext-dark">営業時間
-            </p>
-          </div>
-        </div>
-        <div class="shrink-0">
-          <p class="text-base font-normal leading-normal text-text-light dark:text-text-dark">日曜定休</p>
-        </div>
-      </div>
-      <!-- Phone ListItem -->
-      <div class="flex items-center gap-4 min-h-[72px] justify-between px-4 py-2">
-        <div class="flex items-center gap-4">
-          <div
-            class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-icon-bg-light dark:bg-icon-bg-dark text-text-light dark:text-text-dark">
-            <span class="material-symbols-outlined">call</span>
-          </div>
-          <div class="flex flex-col justify-center">
-            <p class="text-base font-medium leading-normal line-clamp-1 text-text-light dark:text-text-dark">
-              03-1234-5678</p>
-            <p class="text-sm font-normal leading-normal line-clamp-2 text-subtext-light dark:text-subtext-dark">連絡先</p>
-          </div>
-        </div>
-        <div class="shrink-0">
-          <div class="flex size-7 items-center justify-center text-subtext-light dark:text-subtext-dark">
-            <span class="material-symbols-outlined">arrow_forward_ios</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Map Section -->
-    <div class="px-4 pt-4">
-      <div class="w-full aspect-video rounded-lg bg-cover bg-center"
-        data-alt="A map showing the location of the restaurant in Ginza, Tokyo." data-location="Ginza, Tokyo"
-        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDcai7nA9f3yiLoypERk6AAcndMDa4LfXPQoDtk-qs-iHcg9nnvEqjQ2BmrWdVxMHh6aPYxjaW16h-7aCL5ElBcur160UDHna_cQ4i77_ceygt_15hfCCitp4lMFD8tLEocdlLMGKu29-a6zbzI27S7fhnLx__4esp_X5qkN0jVOQV2lKRtuaaLDFTSA-5nxgkH5-Uh2C4y3rfyP8oa_SVoD7AutlCIz5CvZmZX2V3nq3bcuOFYT---qB8KArvNef3-0jJlLg3mnq9z');">
-      </div>
-    </div>
-    <!-- Head Chef Section -->
-    <h2
-      class="text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-8 text-text-light dark:text-text-dark">
-      料理長</h2>
-    <div class="flex flex-col items-center gap-4 px-4 text-center">
-      <img class="size-28 rounded-full object-cover"
-        data-alt="Portrait of the head chef, a man with a gentle smile in a traditional chef's uniform."
-        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4nhyNr2l6NPqaRqPdD0EXg6KuONuVt1vSLUiH5cB92AsGzqLQsWTvbVWo0chyS2Qy8q-xSLKjpuQ_HNtD3o8_gCvy8J3dE3-b4nYpS8Knx4D65UaTn0j0fv69vcsTrKCMSgDOs9w05oL2KJoKk1GKgR86ZkN4DKRupjzXJvcSd0ERMILCNO60YiTlLRtSzV1UhCDgZM7WS_JKbAOu0IlG6hqm1Eh7aYmjfrtXTAww4K0v0CjzVEuv8Kt9D-PMf3lD6y20wLMPMIIq" />
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
       <div>
-        <p class="text-lg font-bold text-text-light dark:text-text-dark">田中 健司</p>
-        <p class="text-sm text-subtext-light dark:text-subtext-dark">Head Chef</p>
-      </div>
-      <p class="max-w-prose text-sm leading-relaxed text-text-light dark:text-text-dark">
-        銀座の名店で20年の経験を積み、伝統的な江戸前寿司の技術と現代的な感性を融合させた独自のスタイルを確立。旬の最高の食材を使い、一貫一貫に心を込めて握ります。
-      </p>
-    </div>
-    <!-- Allergy Info Section -->
-    <div class="mx-4 mt-8 rounded-lg bg-icon-bg-light dark:bg-icon-bg-dark p-4">
-      <div class="flex items-start gap-3">
-        <div class="mt-1 flex-shrink-0 text-text-light dark:text-text-dark">
-          <span class="material-symbols-outlined text-xl">info</span>
-        </div>
-        <div>
-          <h3 class="text-base font-semibold text-text-light dark:text-text-dark">アレルギー情報について</h3>
-          <p class="mt-1 text-sm text-subtext-light dark:text-subtext-dark">
-            アレルギーをお持ちのお客様は、ご予約時にスタッフまでお申し付けください。可能な限り対応させていただきます。</p>
+        <span class="pill" data-i18n="hero-pill">Access</span>
+        <h1 data-i18n="hero-title">店舗情報</h1>
+        <p data-i18n="hero-lead">東京都中央区銀座7-3-8 6F<br>銀座駅 C2出口 徒歩5分 / 新橋駅 銀座口 徒歩6分</p>
+        <div class="badge-row">
+          <span class="badge" data-i18n="badge-counter">カウンター8席</span>
+          <span class="badge" data-i18n="badge-private">個室1室</span>
+          <span class="badge" data-i18n="badge-pay">クレジット・電子決済対応</span>
         </div>
       </div>
-    </div>
-    <div class="h-32"></div> <!-- Spacer for bottom CTA -->
-    <!-- Floating CTA Button -->
-    <div
-      class="fixed bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-background-light dark:from-background-dark to-transparent p-4 pb-6">
-      <button
-        class="flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-base font-bold text-white shadow-lg">
-        <span class="material-symbols-outlined">calendar_month</span>
-        予約する
-      </button>
-    </div>
-  </div>
-</body>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80" alt="店内カウンター" />
+      </div>
+    </section>
 
+    <section>
+      <h2 data-i18n="access-title">アクセス</h2>
+      <div class="card">
+        <p data-i18n="access-body">銀座駅 C2出口を出て並木通りを新橋方面へ。1階にカフェのあるビルのエレベーターで6階へお上がりください。</p>
+        <p data-i18n="taxi-body">タクシーの場合は「銀座並木通り7丁目、○○ビル6階の鮨店」とお伝えください。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="hours-title">営業時間</h2>
+      <div class="grid">
+        <div class="card"><strong data-i18n="dinner-title">ディナー</strong><p data-i18n="dinner-body">17:00 - 23:00（L.O. 21:30）</p></div>
+        <div class="card"><strong data-i18n="closed-title">定休日</strong><p data-i18n="closed-body">日曜・月曜、年末年始</p></div>
+        <div class="card"><strong data-i18n="private-title">貸切</strong><p data-i18n="private-body">8名様より応相談。ペアリング含むコースをご案内します。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="contact-title">連絡先</h2>
+      <table>
+        <tr><th data-i18n="tel-title">電話</th><td data-i18n="tel-body">03-0000-0000（15:00〜22:00）</td></tr>
+        <tr><th data-i18n="mail-title">メール</th><td data-i18n="mail-body">reservation@sushi-kisaragi.jp</td></tr>
+        <tr><th data-i18n="sns-title">Instagram</th><td data-i18n="sns-body">@sushi.kisaragi</td></tr>
+      </table>
+    </section>
+  </main>
+  <footer data-i18n="footer">© 2025 Sushi Kisaragi. All rights reserved.</footer>
+
+  <script>
+    const translations = {
+      ja: { brand:'Sushi Kisaragi', nav-home:'Home', nav-menu:'Menu', nav-info:'Info', nav-reserve:'Reserve', nav-book:'予約する',
+        hero-pill:'Access', hero-title:'店舗情報', hero-lead:'東京都中央区銀座7-3-8 6F<br>銀座駅 C2出口 徒歩5分 / 新橋駅 銀座口 徒歩6分',
+        badge-counter:'カウンター8席', badge-private:'個室1室', badge-pay:'クレジット・電子決済対応',
+        access-title:'アクセス', access-body:'銀座駅 C2出口を出て並木通りを新橋方面へ。1階にカフェのあるビルのエレベーターで6階へお上がりください。', taxi-body:'タクシーの場合は「銀座並木通り7丁目、○○ビル6階の鮨店」とお伝えください。',
+        hours-title:'営業時間', dinner-title:'ディナー', dinner-body:'17:00 - 23:00（L.O. 21:30）', closed-title:'定休日', closed-body:'日曜・月曜、年末年始', private-title:'貸切', private-body:'8名様より応相談。ペアリング含むコースをご案内します。',
+        contact-title:'連絡先', tel-title:'電話', tel-body:'03-0000-0000（15:00〜22:00）', mail-title:'メール', mail-body:'reservation@sushi-kisaragi.jp', sns-title:'Instagram', sns-body:'@sushi.kisaragi',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      en: { brand:'Sushi Kisaragi', nav-home:'Home', nav-menu:'Menu', nav-info:'Info', nav-reserve:'Reserve', nav-book:'Book',
+        hero-pill:'Access', hero-title:'About the Restaurant', hero-lead:'Ginza 7-3-8, 6F, Chuo-ku, Tokyo<br>5 min from Ginza Sta. C2 / 6 min from Shimbashi Sta.',
+        badge-counter:'8 counter seats', badge-private:'1 private room', badge-pay:'Cards & e-pay accepted',
+        access-title:'Access', access-body:'From Ginza C2, walk Namiki-dori toward Shimbashi. Take the elevator of the building with a café on the 1F to 6F.', taxi-body:'For taxis: “Ginza Namiki-dori 7-chome, ○○ Building 6F sushi restaurant.”',
+        hours-title:'Hours', dinner-title:'Dinner', dinner-body:'17:00 - 23:00 (L.O. 21:30)', closed-title:'Closed', closed-body:'Sun, Mon, year-end/New Year', private-title:'Private Use', private-body:'Private booking from 8 guests; pairing course available.',
+        contact-title:'Contact', tel-title:'Phone', tel-body:'03-0000-0000 (15:00–22:00)', mail-title:'Email', mail-body:'reservation@sushi-kisaragi.jp', sns-title:'Instagram', sns-body:'@sushi.kisaragi',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      zh: { brand:'如月寿司', nav-home:'主页', nav-menu:'菜单', nav-info:'信息', nav-reserve:'预约', nav-book:'预约',
+        hero-pill:'交通', hero-title:'店铺信息', hero-lead:'东京都中央区银座7-3-8 六层<br>银座站C2出口步行5分 / 新桥站银座口步行6分',
+        badge-counter:'吧台8席', badge-private:'包间1间', badge-pay:'信用卡/电子支付可',
+        access-title:'交通', access-body:'自银座站C2出口沿并木通向新桥方向，1楼有咖啡店的大楼乘电梯至6楼。', taxi-body:'出租车可告知：“银座并木通7丁目 ○○大楼6楼寿司店”。',
+        hours-title:'营业时间', dinner-title:'晚餐', dinner-body:'17:00 - 23:00（最后点餐21:30）', closed-title:'休息日', closed-body:'周日・周一、年末年初', private-title:'包场', private-body:'8人起可商议，含酒品搭配的课程。',
+        contact-title:'联系方式', tel-title:'电话', tel-body:'03-0000-0000（15:00–22:00）', mail-title:'邮件', mail-body:'reservation@sushi-kisaragi.jp', sns-title:'Instagram', sns-body:'@sushi.kisaragi',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      ko: { brand:'스시 키사라기', nav-home:'홈', nav-menu:'메뉴', nav-info:'정보', nav-reserve:'예약', nav-book:'예약하기',
+        hero-pill:'오시는 길', hero-title:'매장 정보', hero-lead:'도쿄도 주오구 긴자 7-3-8 6F<br>긴자역 C2 출구 도보 5분 / 신바시역 긴자구 도보 6분',
+        badge-counter:'카운터 8석', badge-private:'개인실 1실', badge-pay:'카드·전자결제 가능',
+        access-title:'액세스', access-body:'긴자역 C2 출구에서 나미키도리를 신바시 방향으로. 1층 카페가 있는 건물 엘리베이터로 6층.', taxi-body:'택시에서는 “긴자 나미키도리 7초메 ○○빌딩 6층 스시집”이라고 전해 주세요.',
+        hours-title:'영업시간', dinner-title:'디너', dinner-body:'17:00 - 23:00 (L.O. 21:30)', closed-title:'휴무', closed-body:'일·월, 연말연시', private-title:'대관', private-body:'8인부터 상담 가능, 페어링 포함 코스 안내.',
+        contact-title:'문의', tel-title:'전화', tel-body:'03-0000-0000 (15:00–22:00)', mail-title:'메일', mail-body:'reservation@sushi-kisaragi.jp', sns-title:'Instagram', sns-body:'@sushi.kisaragi',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      fr: { brand:'Sushi Kisaragi', nav-home:'Accueil', nav-menu:'Menu', nav-info:'Infos', nav-reserve:'Réserver', nav-book:'Réserver',
+        hero-pill:'Accès', hero-title:'Infos sur le restaurant', hero-lead:'Ginza 7-3-8, 6e étage, Tokyo<br>5 min de Ginza C2 / 6 min de Shimbashi',
+        badge-counter:'8 places comptoir', badge-private:'1 salon privé', badge-pay:'CB & paiement électronique OK',
+        access-title:'Accès', access-body:'Depuis Ginza C2, remontez Namiki-dori vers Shimbashi. Prenez l’ascenseur de l’immeuble avec café au 1er jusqu’au 6e.', taxi-body:'En taxi : “Ginza Namiki-dori 7-chome, immeuble ○○, 6e étage, restaurant de sushi.”',
+        hours-title:'Horaires', dinner-title:'Dîner', dinner-body:'17h00 - 23h00 (dernière entrée 21h00)', closed-title:'Fermeture', closed-body:'Dimanche, lundi, fêtes de fin d’année', private-title:'Privatisation', private-body:'Privatisation dès 8 pers., course avec accord mets-vins.',
+        contact-title:'Contact', tel-title:'Téléphone', tel-body:'03-0000-0000 (15h00–22h00)', mail-title:'E-mail', mail-body:'reservation@sushi-kisaragi.jp', sns-title:'Instagram', sns-body:'@sushi.kisaragi',
+        footer:'© 2025 Sushi Kisaragi. Tous droits réservés.' },
+      de: { brand:'Sushi Kisaragi', nav-home:'Start', nav-menu:'Menü', nav-info:'Info', nav-reserve:'Reservieren', nav-book:'Jetzt reservieren',
+        hero-pill:'Anfahrt', hero-title:'Restaurantinfos', hero-lead:'Ginza 7-3-8, 6. Etage, Tokio<br>5 Min ab Ginza Bhf C2 / 6 Min ab Shimbashi Bhf',
+        badge-counter:'8 Thekenplätze', badge-private:'1 Privatzimmer', badge-pay:'Karte & E-Payment möglich',
+        access-title:'Anfahrt', access-body:'Von Ginza C2 die Namiki-dori Richtung Shimbashi. Aufzug des Gebäudes mit Café im Erdgeschoss bis in den 6. Stock.', taxi-body:'Im Taxi: „Ginza Namiki-dori 7-chome, ○○ Building, 6. Stock, Sushi-Restaurant.”',
+        hours-title:'Öffnungszeiten', dinner-title:'Dinner', dinner-body:'17:00 - 23:00 (letzte Bestellung 21:30)', closed-title:'Ruhetage', closed-body:'So, Mo, Jahreswechsel', private-title:'Exklusivmiete', private-body:'Ab 8 Personen nach Absprache, inkl. Pairing-Kurs.',
+        contact-title:'Kontakt', tel-title:'Telefon', tel-body:'03-0000-0000 (15:00–22:00)', mail-title:'E-Mail', mail-body:'reservation@sushi-kisaragi.jp', sns-title:'Instagram', sns-body:'@sushi.kisaragi',
+        footer:'© 2025 Sushi Kisaragi. Alle Rechte vorbehalten.' }
+    };
+
+    (function initI18n(){
+      const selector = document.getElementById('lang-switch');
+      const stored = localStorage.getItem('lang') || 'ja';
+      function apply(lang){
+        const dict = translations[lang] || translations.ja;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el=>{
+          const key = el.dataset.i18n; const val = dict[key]; if(val) el.innerHTML = val; });
+        if(selector) selector.value = lang;
+      }
+      selector?.addEventListener('change', e=>{ const lang = e.target.value; localStorage.setItem('lang', lang); apply(lang); });
+      apply(stored);
+    })();
+  </script>
+</body>
 </html>

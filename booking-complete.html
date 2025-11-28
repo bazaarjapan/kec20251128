@@ -1,162 +1,121 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="ja">
-
+<html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>予約内容確認</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-    rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>完了 | Sushi Kisaragi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    .material-symbols-outlined {
-      font-variation-settings:
-        'FILL' 0,
-        'wght' 400,
-        'GRAD' 0,
-        'opsz' 24
-    }
-  </style>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "primary": "#3A485C", /* Deep, muted indigo */
-            "background-light": "#F9F9F7",
-            "background-dark": "#101522",
-            "text-light-primary": "#2A2A2A",
-            "text-light-secondary": "#888888",
-            "text-dark-primary": "#F0F2F8",
-            "text-dark-secondary": "#92a0c9",
-          },
-          fontFamily: {
-            "display": ["Manrope", "Noto Sans JP", "sans-serif"]
-          },
-          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
-        },
-      },
-    }
-  </script>
-  <style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
+    :root { --bg: #0b0f19; --panel: #0f172a; --accent: #b58900; --accent-2: #f5d67b; --text: #e6e9f0; --muted: #9aa3b5; --border: #1f2937; --max: 1080px; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Noto Sans JP', system-ui, sans-serif; background: radial-gradient(circle at 20% 20%, rgba(181,137,0,0.08), transparent 25%), radial-gradient(circle at 80% 10%, rgba(245,214,123,0.06), transparent 22%), var(--bg); color: var(--text); line-height:1.7; letter-spacing:0.01em; }
+    a { color: inherit; text-decoration: none; }
+    header { position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:rgba(11,15,25,0.82); border-bottom:1px solid var(--border); }
+    nav { max-width: var(--max); margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { font-weight:700; letter-spacing:0.08em; }
+    .nav-links { display:flex; gap:12px; font-size:0.95rem; color:var(--muted); flex-wrap:wrap; }
+    .btn { padding:10px 16px; border-radius:999px; border:1px solid var(--accent); color:var(--accent-2); font-weight:600; transition:all .2s ease; background:linear-gradient(135deg, rgba(181,137,0,0.12), rgba(245,214,123,0.05)); }
+    .btn:hover { transform:translateY(-1px); box-shadow:0 10px 30px rgba(0,0,0,0.25); }
+    main { max-width: var(--max); margin:0 auto; padding:24px 20px 72px; }
+    section { margin-top:32px; padding:28px; border:1px solid var(--border); border-radius:18px; background: var(--panel); box-shadow:0 30px 80px rgba(0,0,0,0.28); }
+    h1 { margin:0 0 12px; font-size:2rem; }
+    p { margin:0 0 10px; color:var(--muted); }
+    .hero { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); align-items:center; }
+    .hero-img { border-radius:18px; overflow:hidden; border:1px solid var(--border); }
+    .hero-img img { width:100%; display:block; filter:saturate(1.02); }
+    .pill { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(245,214,123,0.12); color:var(--accent-2); font-weight:600; font-size:0.9rem; letter-spacing:0.05em; }
+    .badge-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .badge { background:rgba(245,214,123,0.14); color:var(--accent-2); padding:6px 10px; border-radius:10px; font-size:0.9rem; }
+    footer { margin:48px auto 12px; max-width:var(--max); padding:0 20px; color:var(--muted); font-size:0.9rem; }
+    select#lang-switch { padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#0d1423; color:var(--text); }
   </style>
 </head>
-
-<body class="font-display bg-background-light dark:bg-background-dark">
-  <div class="relative flex min-h-screen w-full flex-col">
-    <!-- Top App Bar -->
-    <header
-      class="sticky top-0 z-10 flex items-center justify-between bg-background-light/80 px-4 py-3 backdrop-blur-sm dark:bg-background-dark/80">
-      <button
-        class="flex size-10 shrink-0 items-center justify-center text-text-light-primary dark:text-text-dark-primary">
-        <span class="material-symbols-outlined text-2xl">arrow_back</span>
-      </button>
-      <h1
-        class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-text-light-primary dark:text-text-dark-primary">
-        予約内容確認</h1>
-      <div class="size-10 shrink-0"></div> <!-- Spacer -->
-    </header>
-    <main class="flex-1 px-4 pb-32">
-      <!-- Reservation Details Section -->
-      <section class="mt-5">
-        <div class="flex items-center gap-2 px-1">
-          <span
-            class="material-symbols-outlined text-text-light-secondary dark:text-text-dark-secondary">calendar_month</span>
-          <h2
-            class="text-[22px] font-bold leading-tight tracking-[-0.015em] text-text-light-primary dark:text-text-dark-primary">
-            ご予約内容</h2>
-        </div>
-        <div class="mt-3 rounded-xl bg-white p-4 dark:bg-white/5">
-          <div class="flex justify-between gap-x-6 py-2.5">
-            <p class="text-sm font-normal leading-normal text-text-light-secondary dark:text-text-dark-secondary">日時</p>
-            <p
-              class="text-right text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary">
-              2023年10月28日（土）19:00</p>
-          </div>
-          <div class="flex justify-between gap-x-6 py-2.5">
-            <p class="text-sm font-normal leading-normal text-text-light-secondary dark:text-text-dark-secondary">人数</p>
-            <p
-              class="text-right text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary">
-              2名様</p>
-          </div>
-          <div class="flex justify-between gap-x-6 py-2.5">
-            <p class="text-sm font-normal leading-normal text-text-light-secondary dark:text-text-dark-secondary">コース
-            </p>
-            <p
-              class="text-right text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary">
-              おまかせ握りコース</p>
-          </div>
-        </div>
-      </section>
-      <!-- Customer Information Section -->
-      <section class="mt-8">
-        <div class="flex items-center gap-2 px-1">
-          <span class="material-symbols-outlined text-text-light-secondary dark:text-text-dark-secondary">person</span>
-          <h2
-            class="text-[22px] font-bold leading-tight tracking-[-0.015em] text-text-light-primary dark:text-text-dark-primary">
-            お客様情報</h2>
-        </div>
-        <div class="mt-3 rounded-xl bg-white p-4 dark:bg-white/5">
-          <div class="flex justify-between gap-x-6 py-2.5">
-            <p class="text-sm font-normal leading-normal text-text-light-secondary dark:text-text-dark-secondary">お名前
-            </p>
-            <p
-              class="text-right text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary">
-              山田 太郎</p>
-          </div>
-          <div class="flex justify-between gap-x-6 py-2.5">
-            <p class="text-sm font-normal leading-normal text-text-light-secondary dark:text-text-dark-secondary">電話番号
-            </p>
-            <p
-              class="text-right text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary">
-              090-1234-5678</p>
-          </div>
-          <div class="flex justify-between gap-x-6 py-2.5">
-            <p class="text-sm font-normal leading-normal text-text-light-secondary dark:text-text-dark-secondary">
-              メールアドレス</p>
-            <p
-              class="text-right text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary">
-              yamada.taro@example.com</p>
-          </div>
-        </div>
-      </section>
-      <!-- Allergies Section -->
-      <section class="mt-8">
-        <div class="flex items-center gap-2 px-1">
-          <span
-            class="material-symbols-outlined text-text-light-secondary dark:text-text-dark-secondary">restaurant</span>
-          <h2
-            class="text-[22px] font-bold leading-tight tracking-[-0.015em] text-text-light-primary dark:text-text-dark-primary">
-            アレルギー・苦手な食材</h2>
-        </div>
-        <div class="mt-3 rounded-xl bg-primary/10 p-4 dark:bg-primary/20">
-          <p class="text-sm font-normal leading-relaxed text-text-light-primary dark:text-text-dark-primary">
-            甲殻類アレルギーがあります。また、鯖が苦手です。</p>
-        </div>
-      </section>
-    </main>
-    <!-- Action Area -->
-    <footer
-      class="fixed bottom-0 left-0 right-0 z-10 w-full border-t border-gray-200 bg-background-light/90 p-4 pt-3 backdrop-blur-sm dark:border-white/10 dark:bg-background-dark/90">
-      <p class="text-center text-xs text-text-light-secondary dark:text-text-dark-secondary">ご予約のキャンセルは前日までにお願いいたします。
-      </p>
-      <div class="mt-3 flex gap-x-3">
-        <button
-          class="h-12 w-full flex-1 rounded-full border border-primary text-base font-bold text-primary transition-colors hover:bg-primary/10">修正する</button>
-        <button
-          class="h-12 w-full flex-1 rounded-full bg-primary text-base font-bold text-white transition-opacity hover:opacity-90">予約を確定する</button>
+<body>
+  <header>
+    <nav>
+      <div class="brand" data-i18n="brand">Sushi Kisaragi</div>
+      <div class="nav-links">
+        <a href="home.html" data-i18n="nav-home">Home</a>
+        <a href="menu.html" data-i18n="nav-menu">Menu</a>
+        <a href="info.html" data-i18n="nav-info">Info</a>
+        <a href="reservation-calendar.html" data-i18n="nav-reserve">Reserve</a>
       </div>
-    </footer>
-  </div>
-</body>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <select id="lang-switch" aria-label="Language">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ko">한국어</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <a class="btn" href="reservation-calendar.html" data-i18n="nav-book">予約する</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="pill" data-i18n="step">Step 4</span>
+        <h1 data-i18n="title">ご予約を承りました</h1>
+        <p data-i18n="lead">ご登録のメールアドレスへ確認メールをお送りしました。内容に誤りがある場合は、お電話またはメールでご連絡ください。</p>
+        <div class="badge-row">
+          <span class="badge" data-i18n="badge-phone">電話 03-0000-0000</span>
+          <span class="badge" data-i18n="badge-mail">メール reservation@sushi-kisaragi.jp</span>
+        </div>
+        <p id="summary" style="color:var(--muted);"></p>
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="home.html" data-i18n="btn-home">トップに戻る</a>
+          <a class="btn" style="border-color:var(--border); color:var(--muted);" href="info.html" data-i18n="btn-info">店舗情報を見る</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1200&q=80" alt="祝いの乾杯" />
+      </div>
+    </section>
+  </main>
+  <footer data-i18n="footer">© 2025 Sushi Kisaragi. All rights reserved.</footer>
 
+  <script>
+    const translations = {
+      ja:{ brand:'Sushi Kisaragi', nav-home:'Home', nav-menu:'Menu', nav-info:'Info', nav-reserve:'Reserve', nav-book:'予約する',
+        step:'Step 4', title:'ご予約を承りました', lead:'ご登録のメールアドレスへ確認メールをお送りしました。内容に誤りがある場合は、お電話またはメールでご連絡ください。',
+        badge-phone:'電話 03-0000-0000', badge-mail:'メール reservation@sushi-kisaragi.jp', btn-home:'トップに戻る', btn-info:'店舗情報を見る', footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      en:{ brand:'Sushi Kisaragi', nav-home:'Home', nav-menu:'Menu', nav-info:'Info', nav-reserve:'Reserve', nav-book:'Book',
+        step:'Step 4', title:'Reservation confirmed', lead:'A confirmation email has been sent. If anything is wrong, please call or email us.',
+        badge-phone:'Phone 03-0000-0000', badge-mail:'Email reservation@sushi-kisaragi.jp', btn-home:'Back to home', btn-info:'View restaurant info', footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      zh:{ brand:'如月寿司', nav-home:'主页', nav-menu:'菜单', nav-info:'信息', nav-reserve:'预约', nav-book:'预约',
+        step:'步骤 4', title:'已收到您的预约', lead:'确认邮件已发送。如有错误请电话或邮件联系我们。',
+        badge-phone:'电话 03-0000-0000', badge-mail:'邮箱 reservation@sushi-kisaragi.jp', btn-home:'返回主页', btn-info:'查看店铺信息', footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      ko:{ brand:'스시 키사라기', nav-home:'홈', nav-menu:'메뉴', nav-info:'정보', nav-reserve:'예약', nav-book:'예약하기',
+        step:'Step 4', title:'예약이 완료되었습니다', lead:'확인 메일을 발송했습니다. 수정 사항은 전화나 이메일로 알려주세요.',
+        badge-phone:'전화 03-0000-0000', badge-mail:'메일 reservation@sushi-kisaragi.jp', btn-home:'홈으로', btn-info:'매장 정보 보기', footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      fr:{ brand:'Sushi Kisaragi', nav-home:'Accueil', nav-menu:'Menu', nav-info:'Infos', nav-reserve:'Réserver', nav-book:'Réserver',
+        step:'Étape 4', title:'Réservation confirmée', lead:'Un e-mail de confirmation a été envoyé. Pour toute correction, contactez-nous par téléphone ou e-mail.',
+        badge-phone:'Téléphone 03-0000-0000', badge-mail:'E-mail reservation@sushi-kisaragi.jp', btn-home:'Retour à l’accueil', btn-info:'Voir les infos', footer:'© 2025 Sushi Kisaragi. Tous droits réservés.' },
+      de:{ brand:'Sushi Kisaragi', nav-home:'Start', nav-menu:'Menü', nav-info:'Info', nav-reserve:'Reservieren', nav-book:'Jetzt reservieren',
+        step:'Schritt 4', title:'Reservierung bestätigt', lead:'Eine Bestätigungs-Mail wurde gesendet. Bei Fehlern bitte telefonisch oder per E-Mail melden.',
+        badge-phone:'Telefon 03-0000-0000', badge-mail:'E-Mail reservation@sushi-kisaragi.jp', btn-home:'Zur Startseite', btn-info:'Infos ansehen', footer:'© 2025 Sushi Kisaragi. Alle Rechte vorbehalten.' }
+    };
+
+    const selector = document.getElementById('lang-switch');
+    function applyLang(lang){
+      const dict = translations[lang] || translations.ja;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(dict[k]) el.innerHTML = dict[k]; });
+      selector.value = lang;
+    }
+    selector.addEventListener('change', e=>{ const lang=e.target.value; localStorage.setItem('lang', lang); applyLang(lang); });
+    applyLang(localStorage.getItem('lang')||'ja');
+
+    const draft = JSON.parse(sessionStorage.getItem('reservationDraft')||'null');
+    const result = JSON.parse(sessionStorage.getItem('reservationResult')||'null');
+    if(!draft){ location.href='reservation-calendar.html'; }
+    const summary = document.getElementById('summary');
+    const id = result?.id || result?.[0]?.id;
+    summary.textContent = `${draft.date||''} ${draft.time||''} / ${draft.guests||''}名 / ${draft.seat||''} / ${draft.name||''}` + (id ? ` | ID: ${id}` : '');
+  </script>
+</body>
 </html>

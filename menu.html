@@ -1,159 +1,154 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="ja">
-
+<html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>メニュー</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-    rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>お品書き | Sushi Kisaragi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-  </style>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "primary": "#1246e2",
-            "background-light": "#f6f6f8",
-            "background-dark": "#101522",
-          },
-          fontFamily: {
-            "display": ["Manrope", "Noto Sans JP", "sans-serif"]
-          },
-          borderRadius: {
-            "DEFAULT": "0.25rem",
-            "lg": "0.5rem",
-            "xl": "0.75rem",
-            "full": "9999px"
-          },
-        },
-      },
-    }
-  </script>
-  <style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
+    :root { --bg: #0b0f19; --panel: #0f172a; --accent: #b58900; --accent-2: #f5d67b; --text: #e6e9f0; --muted: #9aa3b5; --border: #1f2937; --max: 1080px; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Noto Sans JP', system-ui, sans-serif; background: radial-gradient(circle at 20% 20%, rgba(181,137,0,0.08), transparent 25%), radial-gradient(circle at 80% 10%, rgba(245,214,123,0.06), transparent 22%), var(--bg); color: var(--text); line-height:1.7; letter-spacing:0.01em; }
+    a { color: inherit; text-decoration: none; }
+    header { position:sticky; top:0; z-index:10; backdrop-filter:blur(12px); background:rgba(11,15,25,0.82); border-bottom:1px solid var(--border); }
+    nav { max-width: var(--max); margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { font-weight:700; letter-spacing:0.08em; }
+    .nav-links { display:flex; gap:12px; font-size:0.95rem; color:var(--muted); flex-wrap:wrap; }
+    .btn { padding:10px 16px; border-radius:999px; border:1px solid var(--accent); color:var(--accent-2); font-weight:600; transition:all .2s ease; background:linear-gradient(135deg, rgba(181,137,0,0.12), rgba(245,214,123,0.05)); }
+    .btn:hover { transform:translateY(-1px); box-shadow:0 10px 30px rgba(0,0,0,0.25); }
+    main { max-width: var(--max); margin:0 auto; padding:24px 20px 72px; }
+    section { margin-top:32px; padding:28px; border:1px solid var(--border); border-radius:18px; background: var(--panel); box-shadow:0 30px 80px rgba(0,0,0,0.28); }
+    h1 { margin:0 0 12px; font-size:2rem; }
+    h2 { margin:0 0 10px; font-size:1.35rem; }
+    p { margin:0 0 10px; color:var(--muted); }
+    .hero { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); align-items:center; }
+    .hero-img { border-radius:18px; overflow:hidden; border:1px solid var(--border); }
+    .hero-img img { width:100%; display:block; filter:saturate(1.02); }
+    .pill { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(245,214,123,0.12); color:var(--accent-2); font-weight:600; font-size:0.9rem; letter-spacing:0.05em; }
+    .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+    .card { padding:18px; border-radius:14px; border:1px solid var(--border); background:linear-gradient(145deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); }
+    table { width:100%; border-collapse: collapse; color:var(--muted); }
+    th, td { padding:10px 8px; border-bottom:1px solid var(--border); text-align:left; }
+    footer { margin:48px auto 12px; max-width:var(--max); padding:0 20px; color:var(--muted); font-size:0.9rem; }
+    select { padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#0d1423; color:var(--text); }
   </style>
 </head>
+<body>
+  <header>
+    <nav>
+      <div class="brand" data-i18n="brand">Sushi Kisaragi</div>
+      <div class="nav-links">
+        <a href="home.html" data-i18n="nav-home">Home</a>
+        <a href="menu.html" data-i18n="nav-menu">Menu</a>
+        <a href="info.html" data-i18n="nav-info">Info</a>
+        <a href="reservation-calendar.html" data-i18n="nav-reserve">Reserve</a>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <select id="lang-switch" aria-label="Language">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ko">한국어</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <a class="btn" href="reservation-calendar.html" data-i18n="nav-book">予約する</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="pill" data-i18n="hero-pill">Omakase</span>
+        <h1 data-i18n="hero-title">おまかせコース</h1>
+        <p data-i18n="hero-lead">季節の握り12〜14貫に前菜・椀物・玉子焼きを含むコースです。仕入れにより内容は毎日変わります。</p>
+        <div class="badge-row">
+          <span class="badge" data-i18n="badge-price">17,000円（税込）</span>
+          <span class="badge" data-i18n="badge-time">所要 約100分</span>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1200&q=80" alt="握り寿司" />
+      </div>
+    </section>
 
-<body class="font-display">
-  <div
-    class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
-    <!-- TopAppBar -->
-    <div
-      class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
-      <div class="flex size-12 shrink-0 items-center justify-start text-white">
-        <span class="material-symbols-outlined text-gray-800 dark:text-white">arrow_back</span>
+    <section>
+      <h2 data-i18n="course-title">コース一例</h2>
+      <div class="grid">
+        <div class="card"><strong data-i18n="course-1-title">先付</strong><p data-i18n="course-1-body">季節の小鉢二種</p></div>
+        <div class="card"><strong data-i18n="course-2-title">刺身</strong><p data-i18n="course-2-body">本日入荷の白身と青魚の食べ比べ</p></div>
+        <div class="card"><strong data-i18n="course-3-title">握り</strong><p data-i18n="course-3-body">赤身漬け / 中とろ / づけ穴子 / 牡丹海老 / いか塩レモン / イクラ小丼 など</p></div>
+        <div class="card"><strong data-i18n="course-4-title">椀物</strong><p data-i18n="course-4-body">潮仕立て / 蟹真丈 など</p></div>
+        <div class="card"><strong data-i18n="course-5-title">玉子</strong><p data-i18n="course-5-body">海老と山芋を使った出汁巻き</p></div>
       </div>
-      <h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">
-        メニュー</h2>
-      <div class="size-12 shrink-0"></div> <!-- Spacer -->
-    </div>
-    <!-- HeaderImage -->
-    <div class="@container">
-      <div class="@[480px]:px-4 @[480px]:py-3 px-4 py-2">
-        <div
-          class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden @[480px]:rounded-lg min-h-80 rounded-lg"
-          data-alt="A beautiful spread of assorted high-end sushi on a dark slate platter"
-          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqj1pK9by1UplUjMh1AxDB2jW3sKt7b_YlvEmcet8zQhLg0oZOkweMJuRLQzk0SOGKgPzFmEGZikSd60Z5porHPBk__XPZsFAo1k30wTWPFLqG7p7E7EVtqQ51OIme3l1m9pqCgHoFmNGDJxclqGLmE8U5j2V6p8IJCP0Ky9CbbVLjY__gQhCV7LQqKsc4UQc5cbfmxskb6rgo7YD0LemcWszxlu_YCN3WSID9kz3qELOxMLgEdAPuVK6jl1eLxaEg5nZLyeQCPMvr");'>
-        </div>
-      </div>
-    </div>
-    <!-- Tabs -->
-    <div>
-      <div class="flex border-b border-gray-200 dark:border-[#323f67] px-4 justify-between">
-        <a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-gray-900 dark:text-white pb-[13px] pt-4 flex-1"
-          href="#">
-          <p class="text-sm font-bold leading-normal tracking-[0.015em]">コース</p>
-        </a>
-        <a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 dark:text-[#92a0c9] pb-[13px] pt-4 flex-1"
-          href="#">
-          <p class="text-sm font-bold leading-normal tracking-[0.015em]">アラカルト</p>
-        </a>
-        <a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 dark:text-[#92a0c9] pb-[13px] pt-4 flex-1"
-          href="#">
-          <p class="text-sm font-bold leading-normal tracking-[0.015em]">ドリンク</p>
-        </a>
-      </div>
-    </div>
-    <!-- Course Menu Items -->
-    <div class="flex flex-col gap-2 pt-4">
-      <!-- Card 1 -->
-      <div class="p-4 @container pt-2 pb-2">
-        <div class="flex flex-col items-stretch justify-start rounded-lg @xl:flex-row @xl:items-start">
-          <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg"
-            data-alt="Chef's special omakase course with various seasonal nigiri"
-            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCsvJb5tTpp062qhvQs7EAAIaTq7g783HnLoHLq2h89NsGXNiPUxx1z9YrhNkg_qUlEHwhBVSpiVolWXAh4t80jRGSD4IyqouSpccYDCmPQJEahH88mI9az7S05SJ75fyeEPOtksilN-qoKPquX5EDaPXncDdoHHgDMDJn0NzxsyKlab2jOxXdwr14b8Xw_vLXBqCJ9bB8XMh0Jq2J6BsFbpngjMk_W418x0YSaFM30cgcrz2frVLNNcKRII9dzViNAMd8G1IIOJ1BP");'>
-          </div>
-          <div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-4 @xl:px-4">
-            <p class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">おまかせコース</p>
-            <div class="flex items-end gap-3 justify-between">
-              <div class="flex flex-col gap-1">
-                <p class="text-gray-600 dark:text-[#92a0c9] text-base font-normal leading-normal">
-                  旬の食材を活かした、板前のおすすめコースです。</p>
-                <p class="text-gray-800 dark:text-gray-300 text-base font-normal leading-normal">¥25,000</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Card 2 -->
-      <div class="p-4 @container pt-2 pb-2">
-        <div class="flex flex-col items-stretch justify-start rounded-lg @xl:flex-row @xl:items-start">
-          <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg"
-            data-alt="A classic nigiri-focused course presented on a wooden board"
-            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBIGaQLw4Izf0RvEM-48Dmq7AOsyGnFX9pT7MF_YdQ-XRfGq62461N48rhAxy6hTl1VRUL1GTnXpQGhUqF0KyqOTTA0DSEg86Ja4J_l-u_7FXqEoX6N22iz31HYbG4oEGJ1N0qmmL2gwNID5JMwOZkiDPuvbj1PyqzPW15qGQGlVLPbsyoVX7lEFO9pKyRDoAn9SMs9pSRw0jyP_PTDzZ9uikWBxaJmcs0-ndKie9lMK7-EdHiIe3GW0VOJjDyycXf8iOmk7FrMgirb");'>
-          </div>
-          <div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-4 @xl:px-4">
-            <p class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">楓コース</p>
-            <div class="flex items-end gap-3 justify-between">
-              <div class="flex flex-col gap-1">
-                <p class="text-gray-600 dark:text-[#92a0c9] text-base font-normal leading-normal">握りを中心とした、スタンダードなコースです。
-                </p>
-                <p class="text-gray-800 dark:text-gray-300 text-base font-normal leading-normal">¥18,000</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Card 3 -->
-      <div class="p-4 @container pt-2 pb-2">
-        <div class="flex flex-col items-stretch justify-start rounded-lg @xl:flex-row @xl:items-start">
-          <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg"
-            data-alt="An elegant course featuring sashimi and small appetizers"
-            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQTpOpPvqxx6_b8ysnEbNxniHCYWTz3skIWR955t317SSBC0gy7d7HsWUIaOVBA7H-L1rw4vRPoW33uevHqkyGhHaYamDWzANT2fehnl3LBv86JBDEDf-C61pQSJTTkwJ7P-f-qG6-OT7EVKY588blcbgpBenV6KHnRE_fcw9orFoMKydlGLY9ov9SEIh-Wb1uiPTUEzQ1sEZdmfZwGpXw-lMF-9LNCfw088RcCASNmMLjPjaaP3YKKug_ZI1UbXpK8UXSzWwmcVD6");'>
-          </div>
-          <div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-4 @xl:px-4">
-            <p class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">椿コース</p>
-            <div class="flex items-end gap-3 justify-between">
-              <div class="flex flex-col gap-1">
-                <p class="text-gray-600 dark:text-[#92a0c9] text-base font-normal leading-normal">お造りや逸品料理も楽しめる贅沢なコースです。
-                </p>
-                <p class="text-gray-800 dark:text-gray-300 text-base font-normal leading-normal">¥22,000</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Allergy Information Link -->
-    <div class="p-4 pt-6 pb-8 text-center">
-      <a class="text-primary dark:text-blue-400 text-sm font-semibold leading-normal underline underline-offset-2"
-        href="#">アレルギー情報について</a>
-    </div>
-  </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="drink-title">ドリンク</h2>
+      <table>
+        <tr><th data-i18n="drink-1-title">日本酒ペアリング</th><td data-i18n="drink-1-body">6杯 8,000円 / 4杯 5,000円</td></tr>
+        <tr><th data-i18n="drink-2-title">グラス</th><td data-i18n="drink-2-body">800円〜（純米 / 純米吟醸 / 発泡）</td></tr>
+        <tr><th data-i18n="drink-3-title">ワイン</th><td data-i18n="drink-3-body">シャンパーニュ・白・ロゼ 各種 1,400円〜</td></tr>
+        <tr><th data-i18n="drink-4-title">ノンアル</th><td data-i18n="drink-4-body">自家製ジンジャー / 柚子ソーダ / 抹茶スパークリング 各700円</td></tr>
+      </table>
+    </section>
+  </main>
+  <footer data-i18n="footer">© 2025 Sushi Kisaragi. All rights reserved.</footer>
+
+  <script>
+    const translations = {
+      ja:{ brand:'Sushi Kisaragi', nav-home:'Home', nav-menu:'Menu', nav-info:'Info', nav-reserve:'Reserve', nav-book:'予約する',
+        hero-pill:'Omakase', hero-title:'おまかせコース', hero-lead:'季節の握り12〜14貫に前菜・椀物・玉子焼きを含むコースです。仕入れにより内容は毎日変わります。',
+        badge-price:'17,000円（税込）', badge-time:'所要 約100分',
+        course-title:'コース一例', course-1-title:'先付', course-1-body:'季節の小鉢二種', course-2-title:'刺身', course-2-body:'本日入荷の白身と青魚の食べ比べ', course-3-title:'握り', course-3-body:'赤身漬け / 中とろ / づけ穴子 / 牡丹海老 / いか塩レモン / イクラ小丼 など', course-4-title:'椀物', course-4-body:'潮仕立て / 蟹真丈 など', course-5-title:'玉子', course-5-body:'海老と山芋を使った出汁巻き',
+        drink-title:'ドリンク', drink-1-title:'日本酒ペアリング', drink-1-body:'6杯 8,000円 / 4杯 5,000円', drink-2-title:'グラス', drink-2-body:'800円〜（純米 / 純米吟醸 / 発泡）', drink-3-title:'ワイン', drink-3-body:'シャンパーニュ・白・ロゼ 各種 1,400円〜', drink-4-title:'ノンアル', drink-4-body:'自家製ジンジャー / 柚子ソーダ / 抹茶スパークリング 各700円',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      en:{ brand:'Sushi Kisaragi', nav-home:'Home', nav-menu:'Menu', nav-info:'Info', nav-reserve:'Reserve', nav-book:'Book',
+        hero-pill:'Omakase', hero-title:'Omakase Course', hero-lead:'12–14 seasonal nigiri with appetizers, soup, and tamago. Contents change daily with the market.',
+        badge-price:'¥17,000 (tax incl.)', badge-time:'Approx. 100 min',
+        course-title:'Sample Course', course-1-title:'Appetizer', course-1-body:'Two seasonal small plates', course-2-title:'Sashimi', course-2-body:'Today’s white fish and blue fish tasting', course-3-title:'Nigiri', course-3-body:'Marinated tuna, chu-toro, simmered anago, botan ebi, squid with salt & lemon, ikura mini bowl, etc.', course-4-title:'Soup', course-4-body:'Clear broth / crab dumpling, etc.', course-5-title:'Tamago', course-5-body:'Egg omelet with shrimp and yam',
+        drink-title:'Drinks', drink-1-title:'Sake Pairing', drink-1-body:'6 glasses ¥8,000 / 4 glasses ¥5,000', drink-2-title:'Sake by the glass', drink-2-body:'From ¥800 (junmai / ginjo / sparkling)', drink-3-title:'Wine', drink-3-body:'Champagne / white / rosé from ¥1,400', drink-4-title:'Non-alcoholic', drink-4-body:'House ginger / yuzu soda / matcha sparkling ¥700',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      zh:{ brand:'如月寿司', nav-home:'主页', nav-menu:'菜单', nav-info:'信息', nav-reserve:'预约', nav-book:'预约',
+        hero-pill:'主厨精选', hero-title:'主厨精选课程', hero-lead:'含12–14贯当季握寿司、前菜、汤品、玉子烧。根据当日进货调整。',
+        badge-price:'17,000日元（含税）', badge-time:'约100分钟',
+        course-title:'课程示例', course-1-title:'前菜', course-1-body:'两款季节小碟', course-2-title:'刺身', course-2-body:'当日白肉鱼与青鱼品鉴', course-3-title:'握寿司', course-3-body:'腌制金枪鱼、半肥金枪鱼、炖穴子、牡丹虾、盐柠檬鱿鱼、鲑鱼籽小碗等', course-4-title:'汤品', course-4-body:'清汤 / 蟹肉丸子等', course-5-title:'玉子烧', course-5-body:'海老与山药的出汁玉子烧',
+        drink-title:'饮品', drink-1-title:'清酒配餐', drink-1-body:'6杯 8,000日元 / 4杯 5,000日元', drink-2-title:'清酒杯装', drink-2-body:'800日元起（纯米 / 吟酿 / 起泡）', drink-3-title:'葡萄酒', drink-3-body:'香槟 / 白 / 桃红 1,400日元起', drink-4-title:'无酒精', drink-4-body:'自制姜汁、柚子苏打、抹茶气泡 各700日元',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      ko:{ brand:'스시 키사라기', nav-home:'홈', nav-menu:'메뉴', nav-info:'정보', nav-reserve:'예약', nav-book:'예약하기',
+        hero-pill:'오마카세', hero-title:'오마카세 코스', hero-lead:'제철 니기리 12~14관과 전채, 국, 다마고야키를 포함. 매일 들여오는 재료에 따라 변경됩니다.',
+        badge-price:'17,000엔 (세금포함)', badge-time:'약 100분',
+        course-title:'코스 예시', course-1-title:'전채', course-1-body:'계절 소품 두 가지', course-2-title:'사시미', course-2-body:'오늘의 흰살·푸른살 생선 시식', course-3-title:'니기리', course-3-body:'참치 절임, 주토로, 붕장어 조림, 보탄새우, 소금레몬 오징어, 연어알 미니덮밥 등', course-4-title:'국물', course-4-body:'맑은 국 / 게 완자 등', course-5-title:'다마고', course-5-body:'새우와 산마를 넣은 다시마키',
+        drink-title:'드링크', drink-1-title:'사케 페어링', drink-1-body:'6잔 8,000엔 / 4잔 5,000엔', drink-2-title:'글라스 사케', drink-2-body:'800엔~ (준마이 / 긴조 / 스파클링)', drink-3-title:'와인', drink-3-body:'샴페인·화이트·로제 1,400엔~', drink-4-title:'논알콜', drink-4-body:'수제 진저, 유자 소다, 말차 스파클링 각 700엔',
+        footer:'© 2025 Sushi Kisaragi. All rights reserved.' },
+      fr:{ brand:'Sushi Kisaragi', nav-home:'Accueil', nav-menu:'Menu', nav-info:'Infos', nav-reserve:'Réserver', nav-book:'Réserver',
+        hero-pill:'Omakase', hero-title:'Menu Omakase', hero-lead:'12 à 14 nigiri de saison, avec entrées, soupe et omelette. Le contenu varie chaque jour selon l’arrivage.',
+        badge-price:'17 000 ¥ (TTC)', badge-time:'Environ 100 min',
+        course-title:'Exemple de menu', course-1-title:'Amuse', course-1-body:'Deux petits plats de saison', course-2-title:'Sashimi', course-2-body:'Dégustation poisson blanc & bleu du jour', course-3-title:'Nigiri', course-3-body:'Thon mariné, chu-toro, anago mijoté, crevette botan, calamar sel-citron, mini-bol d’Ikura, etc.', course-4-title:'Soupe', course-4-body:'Bouillon clair / quenelle de crabe, etc.', course-5-title:'Tamago', course-5-body:'Omelette au bouillon, crevette et igname',
+        drink-title:'Boissons', drink-1-title:'Accord saké', drink-1-body:'6 verres 8 000 ¥ / 4 verres 5 000 ¥', drink-2-title:'Saké au verre', drink-2-body:'Dès 800 ¥ (junmai / ginjo / pétillant)', drink-3-title:'Vin', drink-3-body:'Champagne, blanc, rosé dès 1 400 ¥', drink-4-title:'Sans alcool', drink-4-body:'Gingembre maison / soda yuzu / matcha pétillant 700 ¥',
+        footer:'© 2025 Sushi Kisaragi. Tous droits réservés.' },
+      de:{ brand:'Sushi Kisaragi', nav-home:'Start', nav-menu:'Menü', nav-info:'Info', nav-reserve:'Reservieren', nav-book:'Jetzt reservieren',
+        hero-pill:'Omakase', hero-title:'Omakase-Menü', hero-lead:'12–14 saisonale Nigiri mit Vorspeisen, Suppe und Tamago. Inhalte ändern sich täglich nach Marktangebot.',
+        badge-price:'17.000 ¥ (inkl. MwSt.)', badge-time:'ca. 100 Min',
+        course-title:'Beispielkurs', course-1-title:'Vorspeisen', course-1-body:'Zwei saisonale Kleinigkeiten', course-2-title:'Sashimi', course-2-body:'Degustation von weißem Fisch & Blauflossenfisch', course-3-title:'Nigiri', course-3-body:'Marinierter Thun, Chu-Toro, geschmorter Anago, Botan-Ebi, Tintenfisch Salz-Zitrone, Ikura-Minischale usw.', course-4-title:'Suppe', course-4-body:'Klare Brühe / Krabbenklößchen etc.', course-5-title:'Tamago', course-5-body:'Dashi-Omelett mit Garnele und Yams',
+        drink-title:'Getränke', drink-1-title:'Sake-Pairing', drink-1-body:'6 Gläser 8.000 ¥ / 4 Gläser 5.000 ¥', drink-2-title:'Sake im Glas', drink-2-body:'Ab 800 ¥ (Junmai / Ginjo / prickelnd)', drink-3-title:'Wein', drink-3-body:'Champagner, Weiß, Rosé ab 1.400 ¥', drink-4-title:'Alkoholfrei', drink-4-body:'Haus-Ingwer, Yuzu-Soda, Matcha-Sprudel je 700 ¥',
+        footer:'© 2025 Sushi Kisaragi. Alle Rechte vorbehalten.' }
+    };
+
+    (function initI18n(){
+      const selector = document.getElementById('lang-switch');
+      const stored = localStorage.getItem('lang') || 'ja';
+      function apply(lang){
+        const dict = translations[lang] || translations.ja;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el=>{ const key = el.dataset.i18n; const val = dict[key]; if(val) el.innerHTML = val; });
+        if(selector) selector.value = lang;
+      }
+      selector?.addEventListener('change', e=>{ const lang = e.target.value; localStorage.setItem('lang', lang); apply(lang); });
+      apply(stored);
+    })();
+  </script>
 </body>
-
 </html>
