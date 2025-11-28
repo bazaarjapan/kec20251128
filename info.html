@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>店舗情報</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Noto+Sans+JP:wght@100..900&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#b29a68",
+            "background-light": "#f8f8f8",
+            "background-dark": "#101522",
+            "text-light": "#36454f",
+            "text-dark": "#ffffff",
+            "subtext-light": "#6b7280",
+            "subtext-dark": "#9ca3af",
+            "icon-bg-light": "#e5e7eb",
+            "icon-bg-dark": "#232c48",
+          },
+          fontFamily: {
+            "display": ["Manrope", "Noto Sans JP", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display">
+  <div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+    <!-- Top App Bar -->
+    <div
+      class="sticky top-0 z-10 flex items-center justify-between bg-background-light/80 dark:bg-background-dark/80 p-4 pb-2 backdrop-blur-sm">
+      <div class="flex size-12 shrink-0 items-center text-text-light dark:text-text-dark">
+        <span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+      </div>
+      <h1
+        class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-text-light dark:text-text-dark">
+        店舗情報</h1>
+      <div class="size-12 shrink-0"></div> <!-- Spacer -->
+    </div>
+    <!-- Carousel -->
+    <div
+      class="flex overflow-y-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+      <div class="flex items-stretch p-4 pt-2 gap-3">
+        <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-60">
+          <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex flex-col"
+            data-alt="A calm and sophisticated dining space with wooden accents and warm lighting."
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5jjEjfJoY0vCwx64UgH4io5T-8PVSE1VjObwXbggOZcClLugZolF8WWsPYFUbwDMR0PYjEJca3aOrgJFsg5oanysTwuqC7FJYN9vu6YdblCN3H_UkK6KYO9MAxwgR-RqKPPbuE2xbO-EaCZMqHzNdSaL2GW0bFtsO2MU1qa5KRtlbIrkI2JqZl415UHB-PnUEbVbk4AEktEYSFq8t-W-6G_PsCLXBH9WdKnX64Ab9Ent4FY5fRHakeUXkjmjtSxK7BB2L8SsG_iaj');">
+          </div>
+          <div>
+            <p class="text-base font-medium leading-normal text-text-light dark:text-text-dark">Interior</p>
+            <p class="text-sm font-normal leading-normal text-subtext-light dark:text-subtext-dark">A calm and
+              sophisticated dining space.</p>
+          </div>
+        </div>
+        <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-60">
+          <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex flex-col"
+            data-alt="A master sushi chef meticulously preparing a piece of nigiri sushi."
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_Uct2o9UmYvQGgqnHfixeRyQSeeuPcr4Dat3ffpUosla6g_rHSC8HtKNsQia2Z1T636wQq_kqf9rErR0ytbX7BmHtnWTnMAri5UGOlmWqjkt7GR_9sOaG3K1BrfWfgpLenQ7_hYJeGN1VXJKn8OCWapmRBhE9GxLD8BsaRrYSEttWSnilMF0gSpDgBAN3RTOY7g0A9YaSxHAT4xAFguiFYGR8i9UezLl1WVSNtjJBIosoWq-AxUh1T0oQGA1WZfoXhzhFhlUv9Vbq');">
+          </div>
+          <div>
+            <p class="text-base font-medium leading-normal text-text-light dark:text-text-dark">Craftsmanship</p>
+            <p class="text-sm font-normal leading-normal text-subtext-light dark:text-subtext-dark">The art of sushi by
+              our head chef.</p>
+          </div>
+        </div>
+        <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-60">
+          <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex flex-col"
+            data-alt="An elegant platter of assorted signature sushi dishes on a dark slate."
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA3GapGgDTtUhxlGZwE0FnJ3L8tgxgFO3qGElLTH_f3A_vpXKaKseDs0KwmtzINOORx0lsUBaMqC6jBgqvSkoX2meDp-BtK6nZASUgPwoQEnqm42x_a-lkJt1dnm_21c4MPtzUXdJ4ipSpbC85JMhngpExNR-N8NjUrkyoaUrP5azPrTwUVElGmeUzC-9ygD89zG2nSmVv4kq-pnzcp8GqJ0lOCXkLLlISmzeUrFPDZivlQ8IDjvJnPDf9bAbmHZ67clSo6rQH_Cjw2');">
+          </div>
+          <div>
+            <p class="text-base font-medium leading-normal text-text-light dark:text-text-dark">Signature Dishes</p>
+            <p class="text-sm font-normal leading-normal text-subtext-light dark:text-subtext-dark">Fresh, seasonal
+              ingredients at their best.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Basic Info Section -->
+    <h2
+      class="text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5 text-text-light dark:text-text-dark">
+      基本情報</h2>
+    <div class="flex flex-col">
+      <!-- Address ListItem -->
+      <div class="flex items-center gap-4 min-h-[72px] justify-between px-4 py-2">
+        <div class="flex items-center gap-4">
+          <div
+            class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-icon-bg-light dark:bg-icon-bg-dark text-text-light dark:text-text-dark">
+            <span class="material-symbols-outlined">location_on</span>
+          </div>
+          <div class="flex flex-col justify-center">
+            <p class="text-base font-medium leading-normal line-clamp-1 text-text-light dark:text-text-dark">
+              東京都中央区銀座1-2-3</p>
+            <p class="text-sm font-normal leading-normal line-clamp-2 text-subtext-light dark:text-subtext-dark">所在地</p>
+          </div>
+        </div>
+        <div class="shrink-0">
+          <div class="flex size-7 items-center justify-center text-subtext-light dark:text-subtext-dark">
+            <span class="material-symbols-outlined">arrow_forward_ios</span>
+          </div>
+        </div>
+      </div>
+      <!-- Opening Hours ListItem -->
+      <div class="flex items-center gap-4 min-h-[72px] justify-between px-4 py-2">
+        <div class="flex items-center gap-4">
+          <div
+            class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-icon-bg-light dark:bg-icon-bg-dark text-text-light dark:text-text-dark">
+            <span class="material-symbols-outlined">schedule</span>
+          </div>
+          <div class="flex flex-col justify-center">
+            <p class="text-base font-medium leading-normal line-clamp-1 text-text-light dark:text-text-dark">月-土: 18:00
+              - 23:00</p>
+            <p class="text-sm font-normal leading-normal line-clamp-2 text-subtext-light dark:text-subtext-dark">営業時間
+            </p>
+          </div>
+        </div>
+        <div class="shrink-0">
+          <p class="text-base font-normal leading-normal text-text-light dark:text-text-dark">日曜定休</p>
+        </div>
+      </div>
+      <!-- Phone ListItem -->
+      <div class="flex items-center gap-4 min-h-[72px] justify-between px-4 py-2">
+        <div class="flex items-center gap-4">
+          <div
+            class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-icon-bg-light dark:bg-icon-bg-dark text-text-light dark:text-text-dark">
+            <span class="material-symbols-outlined">call</span>
+          </div>
+          <div class="flex flex-col justify-center">
+            <p class="text-base font-medium leading-normal line-clamp-1 text-text-light dark:text-text-dark">
+              03-1234-5678</p>
+            <p class="text-sm font-normal leading-normal line-clamp-2 text-subtext-light dark:text-subtext-dark">連絡先</p>
+          </div>
+        </div>
+        <div class="shrink-0">
+          <div class="flex size-7 items-center justify-center text-subtext-light dark:text-subtext-dark">
+            <span class="material-symbols-outlined">arrow_forward_ios</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Map Section -->
+    <div class="px-4 pt-4">
+      <div class="w-full aspect-video rounded-lg bg-cover bg-center"
+        data-alt="A map showing the location of the restaurant in Ginza, Tokyo." data-location="Ginza, Tokyo"
+        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDcai7nA9f3yiLoypERk6AAcndMDa4LfXPQoDtk-qs-iHcg9nnvEqjQ2BmrWdVxMHh6aPYxjaW16h-7aCL5ElBcur160UDHna_cQ4i77_ceygt_15hfCCitp4lMFD8tLEocdlLMGKu29-a6zbzI27S7fhnLx__4esp_X5qkN0jVOQV2lKRtuaaLDFTSA-5nxgkH5-Uh2C4y3rfyP8oa_SVoD7AutlCIz5CvZmZX2V3nq3bcuOFYT---qB8KArvNef3-0jJlLg3mnq9z');">
+      </div>
+    </div>
+    <!-- Head Chef Section -->
+    <h2
+      class="text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-8 text-text-light dark:text-text-dark">
+      料理長</h2>
+    <div class="flex flex-col items-center gap-4 px-4 text-center">
+      <img class="size-28 rounded-full object-cover"
+        data-alt="Portrait of the head chef, a man with a gentle smile in a traditional chef's uniform."
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4nhyNr2l6NPqaRqPdD0EXg6KuONuVt1vSLUiH5cB92AsGzqLQsWTvbVWo0chyS2Qy8q-xSLKjpuQ_HNtD3o8_gCvy8J3dE3-b4nYpS8Knx4D65UaTn0j0fv69vcsTrKCMSgDOs9w05oL2KJoKk1GKgR86ZkN4DKRupjzXJvcSd0ERMILCNO60YiTlLRtSzV1UhCDgZM7WS_JKbAOu0IlG6hqm1Eh7aYmjfrtXTAww4K0v0CjzVEuv8Kt9D-PMf3lD6y20wLMPMIIq" />
+      <div>
+        <p class="text-lg font-bold text-text-light dark:text-text-dark">田中 健司</p>
+        <p class="text-sm text-subtext-light dark:text-subtext-dark">Head Chef</p>
+      </div>
+      <p class="max-w-prose text-sm leading-relaxed text-text-light dark:text-text-dark">
+        銀座の名店で20年の経験を積み、伝統的な江戸前寿司の技術と現代的な感性を融合させた独自のスタイルを確立。旬の最高の食材を使い、一貫一貫に心を込めて握ります。
+      </p>
+    </div>
+    <!-- Allergy Info Section -->
+    <div class="mx-4 mt-8 rounded-lg bg-icon-bg-light dark:bg-icon-bg-dark p-4">
+      <div class="flex items-start gap-3">
+        <div class="mt-1 flex-shrink-0 text-text-light dark:text-text-dark">
+          <span class="material-symbols-outlined text-xl">info</span>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-text-light dark:text-text-dark">アレルギー情報について</h3>
+          <p class="mt-1 text-sm text-subtext-light dark:text-subtext-dark">
+            アレルギーをお持ちのお客様は、ご予約時にスタッフまでお申し付けください。可能な限り対応させていただきます。</p>
+        </div>
+      </div>
+    </div>
+    <div class="h-32"></div> <!-- Spacer for bottom CTA -->
+    <!-- Floating CTA Button -->
+    <div
+      class="fixed bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-background-light dark:from-background-dark to-transparent p-4 pb-6">
+      <button
+        class="flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-base font-bold text-white shadow-lg">
+        <span class="material-symbols-outlined">calendar_month</span>
+        予約する
+      </button>
+    </div>
+  </div>
+</body>
+
+</html>

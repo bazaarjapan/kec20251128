@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>予約カレンダー</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2E4057",
+            "background-light": "#F9F9F9",
+            "background-dark": "#101522",
+            "accent-gold": "#B38B59"
+          },
+          fontFamily: {
+            "display": ["Manrope", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display">
+  <div class="relative flex h-auto min-h-screen w-full flex-col">
+    <!-- Top App Bar -->
+    <div
+      class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+      <div class="flex size-12 shrink-0 items-center justify-start text-zinc-900 dark:text-white">
+        <span class="material-symbols-outlined text-2xl">arrow_back</span>
+      </div>
+      <h1 class="text-zinc-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">
+        ご予約</h1>
+      <div class="flex size-12 shrink-0 items-center"></div>
+    </div>
+    <main class="flex flex-col gap-6 p-4 pt-2">
+      <!-- Calendar Picker -->
+      <div class="flex min-w-72 flex-1 flex-col gap-1.5 bg-zinc-100 dark:bg-zinc-800/30 p-4 rounded-xl">
+        <div class="flex items-center p-1 justify-between">
+          <button class="text-zinc-900 dark:text-white">
+            <span class="material-symbols-outlined flex size-10 items-center justify-center text-lg">chevron_left</span>
+          </button>
+          <p class="text-zinc-900 dark:text-white text-base font-bold leading-tight flex-1 text-center">2023年 10月</p>
+          <button class="text-zinc-900 dark:text-white">
+            <span
+              class="material-symbols-outlined flex size-10 items-center justify-center text-lg">chevron_right</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-7 gap-y-1">
+          <p
+            class="text-zinc-500 dark:text-zinc-400 text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
+            日</p>
+          <p
+            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
+            月</p>
+          <p
+            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
+            火</p>
+          <p
+            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
+            水</p>
+          <p
+            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
+            木</p>
+          <p
+            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
+            金</p>
+          <p
+            class="text-zinc-900 dark:text-white text-[13px] font-bold leading-normal flex h-10 w-full items-center justify-center pb-0.5">
+            土</p>
+          <!-- Empty cells for calendar start -->
+          <div class="h-12 w-full"></div>
+          <div class="h-12 w-full"></div>
+          <div class="h-12 w-full"></div>
+          <!-- Calendar days -->
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center"
+            disabled="">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">1<span
+                class="text-xs text-zinc-400 dark:text-zinc-500">休</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">2<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">3<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
+            disabled="">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">4<span
+                class="text-xs">×</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">5<span
+                class="text-xs text-amber-500">△</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">6<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">7<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
+            disabled="">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">8<span
+                class="text-xs">休</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">9<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">10<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">11<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">12<span
+                class="text-xs text-amber-500">△</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">13<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">14<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
+            disabled="">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">15<span
+                class="text-xs">休</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
+            disabled="">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">16<span
+                class="text-xs">×</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">17<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">18<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">19<span
+                class="text-xs text-amber-500">△</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">20<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">21<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
+            disabled="">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">22<span
+                class="text-xs">休</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">23<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">24<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">25<span
+                class="text-xs text-amber-500">△</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">26<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">27<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full bg-primary">28<span
+                class="text-xs text-white">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-400 dark:text-zinc-500 text-sm font-medium leading-normal flex flex-col items-center justify-center"
+            disabled="">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">29<span
+                class="text-xs">休</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">30<span
+                class="text-xs text-accent-gold">○</span></div>
+          </button>
+          <button
+            class="h-12 w-full text-zinc-900 dark:text-white text-sm font-medium leading-normal flex flex-col items-center justify-center">
+            <div class="flex size-full flex-col items-center justify-center rounded-full">31<span
+                class="text-xs text-amber-500">△</span></div>
+          </button>
+        </div>
+      </div>
+      <!-- Legend -->
+      <div class="flex items-center justify-center gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <span><span class="text-accent-gold">○</span>: 空席あり</span>
+        <span><span class="text-amber-500">△</span>: 残りわずか</span>
+        <span>×: 満席</span>
+        <span>休: 定休日</span>
+      </div>
+      <!-- Selection Section -->
+      <div class="flex flex-col gap-4">
+        <h2 class="text-base font-bold text-zinc-900 dark:text-white">10月28日 (土)</h2>
+        <!-- Time Slot Chips -->
+        <div class="flex gap-3 flex-wrap">
+          <button
+            class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 px-4">
+            <p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">17:00</p>
+          </button>
+          <button
+            class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 px-4">
+            <p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">17:30</p>
+          </button>
+          <button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary px-4">
+            <p class="text-white text-sm font-medium leading-normal">19:00</p>
+          </button>
+          <button
+            class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 px-4">
+            <p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">19:30</p>
+          </button>
+          <button
+            class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 px-4">
+            <p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">20:00</p>
+          </button>
+        </div>
+        <!-- Guest Number Input -->
+        <div class="flex items-center gap-4 bg-transparent min-h-14 justify-between pt-2">
+          <div class="flex items-center gap-4">
+            <div class="text-zinc-900 dark:text-white flex items-center justify-center rounded-lg shrink-0 size-10">
+              <span class="material-symbols-outlined text-2xl">group</span>
+            </div>
+            <p class="text-zinc-900 dark:text-white text-base font-normal leading-normal flex-1 truncate">人数</p>
+          </div>
+          <div class="shrink-0">
+            <div class="flex items-center gap-3 text-zinc-900 dark:text-white">
+              <button
+                class="text-lg font-medium leading-normal flex h-8 w-8 items-center justify-center rounded-full bg-zinc-200 dark:bg-zinc-800 cursor-pointer">-</button>
+              <span class="text-base font-medium leading-normal w-4 p-0 text-center">2</span>
+              <button
+                class="text-lg font-medium leading-normal flex h-8 w-8 items-center justify-center rounded-full bg-zinc-200 dark:bg-zinc-800 cursor-pointer">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Footer with Action Button -->
+    <div
+      class="sticky bottom-0 mt-auto p-4 bg-background-light dark:bg-background-dark border-t border-zinc-200 dark:border-zinc-800">
+      <button
+        class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 flex-1 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em]">
+        <span class="truncate">お客様情報の入力へ</span>
+      </button>
+    </div>
+  </div>
+</body>
+
+</html>

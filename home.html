@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>トップページ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800;900&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1246e2",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101522",
+          },
+          fontFamily: {
+            "display": ["Manrope", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display">
+  <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+    <!-- TopAppBar -->
+    <div
+      class="sticky top-0 z-10 flex items-center justify-between bg-background-light/80 p-4 pb-2 backdrop-blur-sm dark:bg-background-dark/80">
+      <div class="flex size-12 shrink-0 items-center justify-start text-zinc-900 dark:text-white">
+        <span class="material-symbols-outlined text-3xl">ramen_dining</span>
+      </div>
+      <h2 class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-zinc-900 dark:text-white">
+        寿司店ロゴ</h2>
+      <div class="flex w-12 items-center justify-end">
+        <p class="shrink-0 text-base font-bold leading-normal tracking-[0.015em] text-primary">予約</p>
+      </div>
+    </div>
+    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
+    <!-- HeroSection -->
+    <div class="@container">
+      <div class="@[480px]:p-4 p-4">
+        <div
+          class="flex min-h-[480px] flex-col items-center justify-center gap-6 rounded-lg bg-cover bg-center bg-no-repeat p-4 @[480px]:gap-8 @[480px]:rounded-xl"
+          data-alt="A beautifully plated assortment of nigiri sushi on a dark slate."
+          style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCJE3-4whslO2W2zmDve3wbHD9UChPO_FU6fqMFVIoFn_LJfv_212Mj5dMQ1RBOKJTvx2WUTtqtyiKnBdZRAakxG9O0ErTPl7pMBJrbbvpDua7VSPT3yvdV5E1tD4JyKO0JEh6kl1pd52dt1IPeSvDA8BL2Un9gN9MXxEEOkWE6S4GCmw8RwymcexHCNdLNfOCq3cQZ6qrTGu70aK_Bq6IQYqoMSaWF-Qge9sMe8WXXqq7cneh6WygnipXYmz_RWSAUEjidVyGs9tpC");'>
+          <div class="flex flex-col gap-2 text-center">
+            <h1
+              class="text-4xl font-black leading-tight tracking-[-0.033em] text-white @[480px]:text-5xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em]">
+              至高の江戸前を、一握りに込めて</h1>
+            <h2
+              class="text-sm font-normal leading-normal text-white @[480px]:text-base @[480px]:font-normal @[480px]:leading-normal">
+              最高級の食材と職人技が織りなす、忘れられない食体験を。</h2>
+          </div>
+          <button
+            class="flex h-10 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary px-4 text-sm font-bold leading-normal tracking-[0.015em] text-white @[480px]:h-12 @[480px]:px-5 @[480px]:text-base @[480px]:font-bold @[480px]:leading-normal @[480px]:tracking-[0.015em]">
+            <span class="truncate">予約する</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
+    <!-- HeadlineText & BodyText -->
+    <h2
+      class="px-4 pb-3 pt-5 text-center text-[28px] font-bold leading-tight tracking-tight text-zinc-900 dark:text-white">
+      当店のこだわり</h2>
+    <p class="px-4 pb-3 pt-1 text-center text-base font-normal leading-normal text-zinc-600 dark:text-zinc-400">
+      旬の最高の食材を使い、一貫一貫に心を込めて握ります。伝統的な江戸前寿司の技法を守りつつ、現代的な感性を加えた究極の一品をご提供いたします。</p>
+    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
+    <!-- ImageGrid -->
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
+      <div class="flex flex-col gap-3">
+        <div class="aspect-square w-full rounded-lg bg-cover bg-center bg-no-repeat"
+          data-alt="Close-up of a chef's hands meticulously preparing sushi."
+          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDy5gH6YNPA8ZdeH8Fm0ee8ikBcezA3Y7lmKt8btYDXtWKhI_EHfHYTM9mV3kKbzXSMF9YhsmKwbcLo0y1SNcfSci20EjOW3apue-kKwgVSekrHU72XMN7Sq1N1gKXPanIaQRyMglYiAAJrE9As_pMpRM__zcCwGwywaFW0fdQ6vpTILXB1MJvz4ZiimmdegfejvOSiSMjNbAdx45026YQ3wEJ8RiMfhRmHSPzhmEB3RjGWHJapNXVDogkdgzJ13xt80vBVqhpHNtYT");'>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="aspect-square w-full rounded-lg bg-cover bg-center bg-no-repeat"
+          data-alt="Elegant and minimalist interior of the sushi restaurant."
+          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2vEeE1JZS6DbQx6uQKZ2Dx_H9UIba365hyIbxGzt5hMwr_cUApKmv-dJc4eMyAxQsTVTiJnYAdLEXJCKMxhLtEE30pUcQ5MUFzjTJQtotFuki3soHCfjvsuw1Cw59MVJsHZJUwbL16Upty9G1yyq6FXw1oo2X_fDUIZ4j_MzktEMUM70kbwwE3Q6e2WqXMolfVQA4iH4bId5OJR-qseH83WGOgISXSbx_fCnbL8FSNVaBJ5st16YZrTVMZmzgkvreXpiVUaN0Emk7");'>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="aspect-square w-full rounded-lg bg-cover bg-center bg-no-repeat"
+          data-alt="Fresh, high-quality tuna slices ready for preparation."
+          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDy90x9nbw_lRk-NlDHRQudvSkJ9Y6fUxOVa74VNHLDwlZ8pXagmS9qsJrqoTt_L2jrsbl6V5D_1iBH3f1PELHG1dRxKpl_aw21NaYd0Too-HCchzVY8tSFB6TcLmyxf0ZienbfD2U1hivZEvZfjkPWDIIzOxEGzVNtXnDibwL3OaKPo_9A_DJN90rHAVN0mLbdWeFUoDeI9Dy8MAC0oLauHFq8Bawh7KCCmNqlilzgMGNHDyHhiCkBOxsMW_Z0b85BDhQrrvnJ98qp");'>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="aspect-square w-full rounded-lg bg-cover bg-center bg-no-repeat"
+          data-alt="A delicate piece of uni (sea urchin) sushi on a ceramic plate."
+          style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCact5dbX9UMb6Y7hgUGZhs00if6l4Ai2BAhp_P8QM8qpVergBVIy1dwRw_s-aoXojpUfZi_cXVxyZ-4CKRZGp8fhMS9I79fzWwjTCLuJhpK_QrSq4nW4GdQIIK2vRIeGHOI__Q364VH1KB71LbnZztgKOITzOVezVa4KtF4LWL_gZtAMIfXLwicn_GC71qIZc1W_42AeGc4Eg1FOb8sIDJNq8zfedquXKOhW16qSb2oMDtvjFBSqvHvtw8cgXs6WHcNVRDIzfvpL3k");'>
+        </div>
+      </div>
+    </div>
+    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
+    <!-- Course Menu Section -->
+    <h2
+      class="px-4 pb-3 pt-5 text-center text-[28px] font-bold leading-tight tracking-tight text-zinc-900 dark:text-white">
+      お品書き</h2>
+    <div class="flex flex-col gap-4 p-4">
+      <div class="flex flex-col gap-4 rounded-lg bg-zinc-100 p-4 dark:bg-zinc-900">
+        <div class="aspect-[2/1] w-full rounded-lg bg-cover bg-center"
+          data-alt="A premium omakase sushi set arranged artfully on a wooden board."
+          style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuArrCujP-TztkzxkmGIJ51DCqS5B5ehcsLVgcsvmf2_xFB-EYuxzQa-XRRC74csESXADqZboqYVdy4AmoTdWr44z0l7dd6srrVlw9s2Uck8OR87OeYQ2hB9BU1YVOQ2-iWed0tpwXbQeAj4Ah6BXgXghm4iRFn5fr9SHV6fQtSDqLAv1nEt_XqcmrmrTO2JuGEoKGRaFPFco4Ue81a7X11tZrwCfNz-2LDL7WKC_yxE1BAlkB8NSsNcU5q1PDzEpbFeFVm0VC3Qlao0');">
+        </div>
+        <div class="flex flex-col">
+          <h3 class="text-xl font-bold text-zinc-900 dark:text-white">おまかせコース「極」</h3>
+          <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">旬の最高の食材を厳選した、料理長渾身のコースです。握り15貫、逸品料理5品。</p>
+          <p class="mt-2 text-lg font-bold text-zinc-900 dark:text-white">25,000円</p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-4 rounded-lg bg-zinc-100 p-4 dark:bg-zinc-900">
+        <div class="aspect-[2/1] w-full rounded-lg bg-cover bg-center"
+          data-alt="A beautiful selection of sashimi and side dishes."
+          style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBZoiL7v9T9Fh_zKKJ1u1Ex16VFpHHaN_GPTiLMF66gB9A-xOVYl5c-r-MBgPWoaYQoFJ1axF4yWTTGOIEjeXcG3Yl0o2Q4cK_92to6dMN_-5KDLJ1ahT6a-4Bc_YAB0m9i5Zi12Ab0sbbTV1sMMUrKb70IEFwLeJ88AVRzE59CoAyXE2dd_xxLqQobHiBbHaVqgioNpGLm5dg0ZN9AFWgR130zquLprgqodBGHQwa9GXOJgnTGeDvVFhOXwtK5mDWOrRo84Tz8Jrlu');">
+        </div>
+        <div class="flex flex-col">
+          <h3 class="text-xl font-bold text-zinc-900 dark:text-white">おまかせコース「雅」</h3>
+          <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">伝統の江戸前寿司を心ゆくまでお楽しみいただける標準コース。握り12貫、逸品料理3品。</p>
+          <p class="mt-2 text-lg font-bold text-zinc-900 dark:text-white">18,000円</p>
+        </div>
+      </div>
+    </div>
+    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
+    <!-- Allergy Information -->
+    <div class="p-4">
+      <div class="flex items-start gap-4 rounded-lg bg-primary/20 p-4">
+        <div class="flex-shrink-0 text-primary">
+          <span class="material-symbols-outlined">info</span>
+        </div>
+        <div class="flex flex-col">
+          <h3 class="font-bold text-zinc-900 dark:text-white">アレルギー情報について</h3>
+          <p class="mt-1 text-sm text-zinc-700 dark:text-zinc-300">
+            アレルギーをお持ちのお客様は、ご予約の際にアレルギー情報の入力欄にご記入ください。安全で快適な食体験をご提供するため、ご協力をお願いいたします。</p>
+        </div>
+      </div>
+    </div>
+    <div class="h-5 bg-background-light dark:bg-background-dark"></div>
+    <!-- Access Information -->
+    <h2
+      class="px-4 pb-3 pt-5 text-center text-[28px] font-bold leading-tight tracking-tight text-zinc-900 dark:text-white">
+      店舗情報</h2>
+    <div class="p-4">
+      <div class="overflow-hidden rounded-lg">
+        <div class="h-48 w-full bg-cover bg-center"
+          data-alt="Map showing the location of the restaurant in Ginza, Tokyo." data-location="Tokyo"
+          style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB7sqIemogFpVypu4WP0q-v72I23IaJ6iyDWLkA_lKUAZCoOuCHUYyiWN3XYz8F6cbyFLGnQq3ZpNdDFCCsdxgQX0XftIfx-iZy4LQThc65wOSYXFcJYvfjsld-pxk_M6rG3KkEzKqjMp_tMq47YOq3IRLXKUTgPKIQf3FuNPP27-sEpip7wKqX4Ux0Yym3bPSlqTsYngzOZXg_QWB9eFW_RHxSa0fyaWRphW_thTnPPDTVT8KpVadBKDUgbDStJhQuzMENCd9k1vOK');">
+        </div>
+        <div class="bg-zinc-100 p-4 dark:bg-zinc-900">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-zinc-600 dark:text-zinc-400">location_on</span>
+            <p class="text-zinc-800 dark:text-zinc-200">東京都中央区銀座X-X-X</p>
+          </div>
+          <div class="mt-3 flex items-center gap-3">
+            <span class="material-symbols-outlined text-zinc-600 dark:text-zinc-400">call</span>
+            <p class="text-zinc-800 dark:text-zinc-200">03-1234-5678</p>
+          </div>
+          <div class="mt-3 flex items-start gap-3">
+            <span class="material-symbols-outlined text-zinc-600 dark:text-zinc-400">schedule</span>
+            <div class="text-zinc-800 dark:text-zinc-200">
+              <p>【昼の部】12:00〜14:00</p>
+              <p>【夜の部】17:30〜22:00</p>
+              <p>定休日: 日曜日・祝日</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="h-20 bg-background-light dark:bg-background-dark"></div> <!-- Spacer for FAB -->
+    <!-- Floating Action Button -->
+    <div class="fixed bottom-0 left-0 right-0 z-10 p-4">
+      <button
+        class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-5 text-base font-bold leading-normal tracking-[0.015em] text-white shadow-lg">
+        <span class="material-symbols-outlined">edit_calendar</span>
+        <span class="truncate">オンラインで予約する</span>
+      </button>
+    </div>
+  </div>
+</body>
+
+</html>

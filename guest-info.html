@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>お客様情報入力</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#c3b091", // Accent: Warm Beige/Gold
+            "background-light": "#f8f8f6",
+            "background-dark": "#101522", // Background: Dark Charcoal
+            "surface-dark": "#192033",
+            "text-dark-primary": "#e0e0e0",
+            "text-dark-secondary": "#92a0c9",
+            "border-dark": "#323f67"
+          },
+          fontFamily: {
+            "display": ['Manrope', '"Noto Sans JP"', 'sans-serif']
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+
+    .form-checkbox:checked {
+      background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDSAysaDPKohtTB8EMsiW661arv6O5HhGJLZBkN2ohij4lpgBbFbvcvf7KJMm47bOHRPst0WVITVPro9NRCDqlKJUvbLqS6QW0rlskB9lleTewI4HBVUIXa32uCo7MafhZSA5pqYycAOUW0kQGKChrY63pFMLn-Q0yW2xHB69y9TBbjbK7_RMAhXlafD-BnBHTiht6QGSYP4IoH-K0rhurkE9AmtNNqp9JgKDZF2WpLsGcTqlytbNedDWkzw7CzEf2CnCaGWVPTMQ_T)
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display">
+  <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+    <!-- Top App Bar -->
+    <header
+      class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 p-4 pb-2 justify-between backdrop-blur-sm">
+      <button class="text-slate-800 dark:text-white flex size-12 shrink-0 items-center justify-center -ml-3">
+        <span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+      </button>
+      <h1 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">
+        お客様情報入力</h1>
+      <div class="size-12 shrink-0"></div> <!-- Spacer -->
+    </header>
+    <main class="flex-1 px-4 py-6">
+      <!-- Basic Information Section -->
+      <section class="mb-8">
+        <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">基本情報
+        </h2>
+        <div class="flex flex-col gap-y-4 pt-4">
+          <label class="flex flex-col w-full">
+            <p class="text-slate-800 dark:text-text-dark-primary text-base font-medium leading-normal pb-2">氏名</p>
+            <input
+              class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-border-dark bg-white dark:bg-surface-dark focus:border-primary h-14 placeholder:text-slate-400 dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal"
+              placeholder="山田 太郎" value="" />
+          </label>
+          <label class="flex flex-col w-full">
+            <p class="text-slate-800 dark:text-text-dark-primary text-base font-medium leading-normal pb-2">電話番号</p>
+            <input
+              class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-border-dark bg-white dark:bg-surface-dark focus:border-primary h-14 placeholder:text-slate-400 dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal"
+              placeholder="09012345678" type="tel" value="" />
+          </label>
+          <label class="flex flex-col w-full">
+            <p class="text-slate-800 dark:text-text-dark-primary text-base font-medium leading-normal pb-2">メールアドレス</p>
+            <input
+              class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-border-dark bg-white dark:bg-surface-dark focus:border-primary h-14 placeholder:text-slate-400 dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal"
+              placeholder="example@sushi.com" type="email" value="" />
+          </label>
+        </div>
+      </section>
+      <!-- Allergy Information Section -->
+      <section>
+        <h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">アレルギー情報
+        </h2>
+        <p class="text-slate-600 dark:text-text-dark-secondary text-sm leading-relaxed pt-2">
+          アレルギーをお持ちの場合は、以下から選択またはご記入ください。</p>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-3 mt-6">
+          <label
+            class="flex items-center space-x-3 p-3 rounded-lg bg-white dark:bg-surface-dark border border-slate-300 dark:border-border-dark has-[:checked]:border-primary has-[:checked]:bg-primary/10">
+            <input
+              class="form-checkbox h-5 w-5 rounded text-primary bg-slate-200 dark:bg-slate-700 border-slate-300 dark:border-slate-600 focus:ring-primary focus:ring-offset-0 focus:ring-2"
+              type="checkbox" />
+            <span class="text-slate-800 dark:text-text-dark-primary font-medium">えび</span>
+          </label>
+          <label
+            class="flex items-center space-x-3 p-3 rounded-lg bg-white dark:bg-surface-dark border border-slate-300 dark:border-border-dark has-[:checked]:border-primary has-[:checked]:bg-primary/10">
+            <input
+              class="form-checkbox h-5 w-5 rounded text-primary bg-slate-200 dark:bg-slate-700 border-slate-300 dark:border-slate-600 focus:ring-primary focus:ring-offset-0 focus:ring-2"
+              type="checkbox" />
+            <span class="text-slate-800 dark:text-text-dark-primary font-medium">かに</span>
+          </label>
+          <label
+            class="flex items-center space-x-3 p-3 rounded-lg bg-white dark:bg-surface-dark border border-slate-300 dark:border-border-dark has-[:checked]:border-primary has-[:checked]:bg-primary/10">
+            <input
+              class="form-checkbox h-5 w-5 rounded text-primary bg-slate-200 dark:bg-slate-700 border-slate-300 dark:border-slate-600 focus:ring-primary focus:ring-offset-0 focus:ring-2"
+              type="checkbox" />
+            <span class="text-slate-800 dark:text-text-dark-primary font-medium">卵</span>
+          </label>
+          <label
+            class="flex items-center space-x-3 p-3 rounded-lg bg-white dark:bg-surface-dark border border-slate-300 dark:border-border-dark has-[:checked]:border-primary has-[:checked]:bg-primary/10">
+            <input
+              class="form-checkbox h-5 w-5 rounded text-primary bg-slate-200 dark:bg-slate-700 border-slate-300 dark:border-slate-600 focus:ring-primary focus:ring-offset-0 focus:ring-2"
+              type="checkbox" />
+            <span class="text-slate-800 dark:text-text-dark-primary font-medium">小麦</span>
+          </label>
+        </div>
+        <div class="mt-6">
+          <label class="flex flex-col w-full">
+            <p class="text-slate-800 dark:text-text-dark-primary text-base font-medium leading-normal pb-2">その他アレルギー</p>
+            <textarea
+              class="form-textarea flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-border-dark bg-white dark:bg-surface-dark focus:border-primary h-28 placeholder:text-slate-400 dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal"
+              placeholder="具体的なアレルギー内容をご記入ください"></textarea>
+          </label>
+        </div>
+      </section>
+    </main>
+    <!-- Footer with CTA and Privacy Policy -->
+    <footer class="sticky bottom-0 bg-background-light/80 dark:bg-background-dark/80 px-4 pt-4 pb-6 backdrop-blur-sm">
+      <div class="flex flex-col items-center gap-4">
+        <button
+          class="flex h-14 w-full items-center justify-center rounded-xl bg-primary px-6 text-base font-bold text-slate-900 dark:text-black shadow-md hover:opacity-90 transition-opacity">
+          入力内容を確認する
+        </button>
+        <a class="text-primary hover:underline text-sm font-medium" href="#">プライバシーポリシー</a>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>
